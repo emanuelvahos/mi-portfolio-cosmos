@@ -1,52 +1,18 @@
-# Portfolio Personal de Emanuel Vahos Villa
+# Emanuel Vahos — Portfolio Cosmos
 
-## Descripción
-Este es un portfolio personal que muestra información sobre Emanuel Vahos Villa, sus habilidades, proyectos y certificaciones a través de una interfaz interactiva con un grafo de conocimientos.
-
-## Estructura del Proyecto
-- `public/index.html`: Página principal del portfolio con tres secciones (portada, información personal y grafo de habilidades)
-- `public/grafo.html`: Versión independiente del grafo interactivo
-- `public/img/`: Carpeta que contiene todas las imágenes necesarias para el portfolio
-
-## Imágenes Incluidas
-El portfolio incluye las siguientes imágenes vectoriales (SVG) en la carpeta `public/img/`:
-
-### Imagen de Portada
-- `portada-bg.svg`: Imagen de fondo para la sección de portada (ciudad nocturna con estrellas)
-
-### Imágenes de Habilidades
-- `python.svg`: Imagen representativa de Python
-- `javascript.svg`: Imagen representativa de JavaScript
-- `react.svg`: Imagen representativa de React
-- `sql.svg`: Imagen representativa de SQL
-
-### Imágenes de Conocimientos
-- `desarrollo-web.svg`: Imagen representativa de Desarrollo Web
-- `machine-learning.svg`: Imagen representativa de Machine Learning
-- `bases-datos.svg`: Imagen representativa de Bases de Datos
-
-### Imágenes de Certificaciones
-- `certificado-python.svg`: Imagen del certificado de Python
-- `certificado-react.svg`: Imagen del certificado de React
-
-### Imágenes de Proyectos
-- `proyecto-a.svg`: Imagen representativa del Proyecto A (Sistema de análisis de datos)
-- `proyecto-b.svg`: Imagen representativa del Proyecto B (Aplicación web)
-- `proyecto-c.svg`: Imagen representativa del Proyecto C (Modelo de machine learning)
-
-## Instrucciones de Uso
-1. Coloca todas las imágenes necesarias en la carpeta `public/img/`
-2. Abre el archivo `public/index.html` en un navegador web para ver el portfolio completo
-3. Para ver solo el grafo interactivo, abre el archivo `public/grafo.html`
-
-## Personalización
-Puedes personalizar el portfolio modificando los siguientes archivos:
-- `public/index.html`: Para cambiar el contenido, estilos y estructura general del portfolio
-- `public/grafo.html`: Para modificar el grafo interactivo de forma independiente
+Portafolio profesional bilingüe (**ES / EN**) de **Emanuel Vahos Villa** — Ingeniero de IA en Konecto, Cofundador y CTO de LearnWay (Vizta), Fundador de Tevari y estudiante de Ingeniería en Ciencia de Datos (ITM).
 
 ## Características
-- Diseño responsivo que se adapta a diferentes tamaños de pantalla
-- Grafo interactivo que muestra las conexiones entre habilidades, conocimientos y proyectos
-- Panel informativo que aparece al hacer clic en los nodos del grafo
-- Navegación suave entre secciones
-- Integración con redes sociales y contacto
+- **Tema Cosmos Constelación:** campo estelar con parallax, constelación interactiva en Canvas 2D con los 6 proyectos principales, tarjetas con efecto tilt 3D + spotlight y línea de tiempo animada al scroll.
+- **Bilingüe (ES / EN):** cambio instantáneo de idioma con persistencia en `localStorage`.
+- **CV actualizado en PDF:** descarga directa en español (`public/cv/CV_Emanuel_Vahos_ES.pdf`) e inglés (`public/cv/CV_Emanuel_Vahos_EN.pdf`).
+- **Certificaciones interactivas:** galería con visor nativo `<dialog>` para ampliar certificados.
+- **Rendimiento y accesibilidad:** HTML/CSS/JS estático sin dependencias externas, soporte de `prefers-reduced-motion` y diseño responsivo.
+
+## Estructura
+- `public/index.html` — Estructura semántica y SEO.
+- `public/styles.css` — Estilos Cosmos Constelación y animaciones.
+- `public/app.js` — Internacionalización ES/EN, Canvas 2D e interactividad.
+- `public/cv/` — CVs actualizados en español e inglés (PDF).
+- `public/img/` — Retrato y certificados.
+- `vercel.json` — Configuración de despliegue estático en Vercel.

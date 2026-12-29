@@ -1,829 +1,216 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emanuel Vahos Villa — Ciencia de Datos & IA Generativa</title>
-<meta name="description" content="Portfolio de Emanuel Vahos Villa: estudiante de Ingeniería en Ciencia de Datos del ITM, fundador de Learnway y Joven Investigador. Datos, IA generativa y agentes de IA.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-  :root{
-    --ink:#0a0118;
-    --paper:#f6f3ff;
-    --paper-dim:#e7e2d6;
-    --accent:#ff2d78;         /* magenta vívido */
-    --accent-2:#00e5ff;       /* cian eléctrico */
-    --accent-3:#d4ff3f;       /* lima neón */
-    --accent-4:#7c3aed;       /* violeta */
-    --accent-5:#ffb020;       /* ámbar */
-    --grad-brand: linear-gradient(115deg, var(--accent-4), var(--accent) 45%, var(--accent-5) 100%);
-    --glass-light: rgba(255,255,255,0.07);
-    --glass-border: rgba(255,255,255,0.12);
-    --glass-border-strong: rgba(255,255,255,0.22);
-    --shadow-1: 0 1px 1px rgba(0,0,0,.2), 0 4px 8px rgba(0,0,0,.2), 0 12px 28px rgba(124,58,237,.18);
-    --shadow-2: 0 2px 2px rgba(0,0,0,.22), 0 8px 20px rgba(255,45,120,.18), 0 30px 60px rgba(0,0,0,.35);
-    --spring-out: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:auto;}
-  body{
-    background:
-      radial-gradient(55% 45% at 12% 6%, rgba(124,58,237,.38), transparent 60%),
-      radial-gradient(50% 45% at 92% 10%, rgba(255,45,120,.32), transparent 60%),
-      radial-gradient(60% 50% at 50% 105%, rgba(0,229,255,.20), transparent 60%),
-      radial-gradient(40% 35% at 70% 55%, rgba(212,255,63,.08), transparent 60%),
-      var(--ink);
-    color: var(--paper);
-    font-family: 'Space Grotesk', sans-serif;
-    overflow-x:hidden;
-    cursor:none;
-  }
-  ::selection{ background:var(--accent-3); color:var(--ink); }
-  .grad-text{
-    background:var(--grad-brand); -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  h1,h2,h3,h4{ font-family:'Fraunces', serif; letter-spacing:-0.02em; font-weight:600; }
-  a{ color:inherit; text-decoration:none; }
-  img{ max-width:100%; display:block; }
-  .wrap{ max-width:1240px; margin:0 auto; padding:0 28px; }
-
-  /* ---------- custom cursor (spring-driven) ---------- */
-  .cursor-dot, .cursor-ring{
-    position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
-    border-radius:50%; transform:translate(-50%,-50%);
-  }
-  .cursor-dot{ width:6px; height:6px; background:var(--accent-3); }
-  .cursor-ring{ width:34px; height:34px; border:1.5px solid rgba(244,241,234,.5); transition: width .25s var(--spring-soft), height .25s var(--spring-soft), border-color .25s; }
-  body.cursor-hover .cursor-ring{ width:64px; height:64px; border-color: var(--accent); background: rgba(255,90,60,.08); }
-  @media (hover:none), (pointer:coarse){
-    body{ cursor:auto; }
-    .cursor-dot,.cursor-ring{ display:none; }
-  }
-
-  /* ---------- noise overlay ---------- */
-  .noise{
-    position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.035; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* ---------- nav ---------- */
-  header.nav{
-    position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:1000;
-    width:min(920px, calc(100% - 32px));
-    display:flex; align-items:center; justify-content:space-between;
-    padding:12px 20px;
-    background: rgba(11,13,18,.55);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border:1px solid var(--glass-border);
-    border-radius:999px;
-    box-shadow: var(--shadow-1);
-  }
-  .nav-logo{ font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; letter-spacing:0; display:flex; align-items:center; gap:8px;}
-  .nav-logo .dot{ width:8px;height:8px;border-radius:50%; background:var(--accent-3); box-shadow:0 0 12px var(--accent-3); }
-  nav.links{ display:flex; gap:4px; }
-  nav.links a{
-    font-size:.85rem; padding:8px 14px; border-radius:999px; opacity:.75;
-    transition: opacity .3s var(--spring-soft), background .3s var(--spring-soft), color .3s;
-  }
-  nav.links a:hover, nav.links a.active{ opacity:1; background:var(--glass-light); color:var(--accent-3); }
-  .nav-cta{
-    font-size:.82rem; padding:9px 18px; border-radius:999px; background:var(--paper); color:var(--ink); font-weight:600;
-    transition: transform .35s var(--spring-out), box-shadow .35s var(--spring-out);
-  }
-  .nav-cta:hover{ transform:translateY(-2px) scale(1.04); box-shadow:0 10px 24px rgba(244,241,234,.25); }
-  .menu-toggle{ display:none; background:none; border:none; color:var(--paper); font-size:1.2rem; }
-  @media (max-width:820px){
-    nav.links{ display:none; }
-    .menu-toggle{ display:block; }
-  }
-
-  /* ---------- hero ---------- */
-  .hero{
-    min-height:100svh; display:flex; flex-direction:column; justify-content:center; position:relative; padding-top:140px;
-  }
-  .hero-eyebrow{
-    display:inline-flex; align-items:center; gap:10px; align-self:flex-start;
-    font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; opacity:.7;
-    padding:8px 16px; border:1px solid var(--glass-border-strong); border-radius:999px; margin-bottom:28px;
-    background:var(--glass-light);
-  }
-  .hero-eyebrow .pulse{ width:7px;height:7px;border-radius:50%; background:var(--accent-3); animation:pulse 2s infinite; }
-  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(201,255,90,.5);} 50%{ box-shadow:0 0 0 8px rgba(201,255,90,0);} }
-  .hero h1{
-    font-size: clamp(3rem, 9vw, 7.2rem); line-height:.94; font-weight:600;
-  }
-  .hero h1 .line{ display:block; overflow:hidden; }
-  .hero h1 .line span{ display:inline-block; will-change:transform; }
-  .hero h1 em{ font-style:italic; font-weight:500; color:var(--accent); }
-  .hero-sub{
-    max-width:640px; margin-top:32px; font-size:1.15rem; line-height:1.7; color:rgba(244,241,234,.72); font-weight:300;
-  }
-  .hero-actions{ display:flex; gap:16px; margin-top:46px; align-items:center; flex-wrap:wrap; }
-  .btn-primary{
-    position:relative; display:inline-flex; align-items:center; gap:10px; padding:16px 30px; border-radius:999px;
-    background:var(--grad-brand); color:#fff; font-weight:600; font-size:.95rem; overflow:hidden;
-    box-shadow: 0 10px 30px rgba(255,45,120,.28), 0 4px 12px rgba(124,58,237,.25);
-    transition: transform .35s var(--spring-out), box-shadow .35s var(--spring-out);
-  }
-  .btn-primary:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 16px 40px rgba(255,45,120,.4), 0 6px 16px rgba(124,58,237,.3); }
-  .btn-primary:active{ transform:scale(.98); }
-  .btn-primary span{ position:relative; z-index:1; }
-  .btn-primary i{ position:relative; z-index:1; }
-  .btn-ghost{
-    display:inline-flex; align-items:center; gap:10px; padding:16px 26px; border-radius:999px;
-    border:1px solid var(--glass-border-strong); color:var(--paper); font-size:.95rem; background:var(--glass-light);
-  }
-  .magnetic{ will-change: transform; }
-
-  .hero-scroll{
-    position:absolute; bottom:38px; left:28px; display:flex; align-items:center; gap:12px; font-size:.78rem; opacity:.6;
-    text-transform:uppercase; letter-spacing:.12em;
-  }
-  .hero-scroll .bar{ width:1px; height:40px; background:linear-gradient(var(--paper), transparent); position:relative; overflow:hidden; }
-  .hero-scroll .bar::after{ content:''; position:absolute; top:-40px; left:0; width:100%; height:40px; background:var(--accent-3); animation:scrollbar 1.8s infinite; }
-  @keyframes scrollbar{ to{ transform:translateY(80px); } }
-
-  .hero-stats{ position:absolute; right:28px; top:170px; display:flex; flex-direction:column; gap:26px; text-align:right; }
-  .hero-stats .stat b{ display:block; font-family:'Fraunces',serif; font-size:2rem; color:var(--accent-3); }
-  .hero-stats .stat span{ font-size:.75rem; opacity:.6; text-transform:uppercase; letter-spacing:.08em; }
-  @media (max-width:900px){ .hero-stats{ display:none; } }
-
-  /* ---------- section shell ---------- */
-  section{ padding:150px 0; position:relative; }
-  .section-tag{
-    font-size:.78rem; text-transform:uppercase; letter-spacing:.16em; color:var(--accent-3); margin-bottom:16px; display:block;
-  }
-  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:70px; flex-wrap:wrap; }
-  .section-head h2{ font-size:clamp(2.2rem, 4.5vw, 3.6rem); max-width:640px; }
-  .section-head h2 .hl{ background:var(--grad-brand); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .section-head p{ max-width:340px; color:rgba(244,241,234,.6); font-size:.95rem; line-height:1.7; }
-
-  /* reveal system */
-  .reveal{ opacity:0; transform:translateY(38px); transition: opacity .9s var(--spring-soft), transform .9s var(--spring-soft); }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-  .stagger > *{ transition-delay: calc(var(--i,0) * 90ms); }
-
-  /* ---------- glass card base ---------- */
-  .glass{
-    background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
-    border:1px solid var(--glass-border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius:26px;
-    box-shadow: var(--shadow-1);
-  }
-
-  /* ---------- bento about ---------- */
-  .bento{
-    display:grid; grid-template-columns: repeat(6, 1fr); gap:20px; grid-auto-rows:minmax(120px,auto);
-  }
-  .bento .cell{ padding:34px; position:relative; overflow:hidden; }
-  .bento .cell:hover{ box-shadow: var(--shadow-2); }
-  .bento .cell{ transition: box-shadow .4s var(--spring-soft), transform .4s var(--spring-out); }
-  .span-4{ grid-column: span 4; } .span-3{ grid-column:span 3; } .span-2{ grid-column:span 2; }
-  .span-6{ grid-column:span 6; }
-  @media (max-width:900px){ .bento .cell[class*="span-"]{ grid-column: span 6; } }
-
-  .cell-photo{ display:flex; align-items:center; gap:22px; }
-  .cell-photo img{ width:88px; height:88px; border-radius:20px; object-fit:cover; border:1px solid var(--glass-border-strong); }
-  .cell-photo .role{ font-size:.85rem; color:var(--accent-3); margin-bottom:4px; }
-  .cell-photo h3{ font-size:1.3rem; }
-
-  .cell-bio p{ font-size:1.05rem; line-height:1.85; color:rgba(244,241,234,.85); font-weight:300; }
-  .cell-bio p b{ color:var(--accent-3); font-weight:600; }
-
-  .cell-lang{ display:flex; flex-direction:column; justify-content:center; gap:16px; }
-  .lang-row{ display:flex; align-items:center; justify-content:space-between; font-size:.9rem; }
-  .lang-dots{ display:flex; gap:5px; }
-  .lang-dots i{ width:9px; height:9px; border-radius:50%; background:rgba(244,241,234,.15); }
-  .lang-dots i.on{ background:var(--accent-3); }
-
-  .cell-quote{ display:flex; align-items:center; justify-content:center; text-align:center; }
-  .cell-quote q{ font-family:'Fraunces', serif; font-style:italic; font-size:1.5rem; font-weight:500; line-height:1.4; }
-
-  .cell-cta{ display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; background:linear-gradient(155deg, rgba(255,45,120,.22), rgba(124,58,237,.10) 60%, rgba(0,229,255,.05)); }
-  .cell-cta i{ font-size:1.6rem; color:var(--accent); }
-
-  /* ---------- skills ---------- */
-  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:18px; }
-  .skill-tile{ padding:26px; }
-  .skill-tile .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
-  .skill-tile .top i{ font-size:1.3rem; color:var(--accent-3); }
-  .skill-tile h4{ font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:600; }
-  .skill-tile .level{ font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; opacity:.55; margin-bottom:10px; }
-  .meter{ height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
-  .meter i{ display:block; height:100%; border-radius:99px; width:0%; background:linear-gradient(90deg, var(--accent-2), var(--accent-3));
-    transition: width 1.4s var(--spring-soft); }
-
-  /* ---------- projects ---------- */
-  .projects-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
-  @media (max-width:1000px){ .projects-grid{ grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:680px){ .projects-grid{ grid-template-columns:1fr;} }
-  .proj-card{
-    position:relative; padding:2px; border-radius:26px; overflow:hidden;
-    background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.02));
-    transform-style:preserve-3d; will-change:transform;
-  }
-  .proj-card .inner{
-    background:rgba(11,13,18,.86); border-radius:24px; height:100%; display:flex; flex-direction:column; overflow:hidden;
-  }
-  .proj-media{ height:190px; overflow:hidden; position:relative; }
-  .proj-media img{ width:100%; height:100%; object-fit:cover; transition: transform .8s var(--spring-soft); }
-  .proj-card:hover .proj-media img{ transform:scale(1.08); }
-  .proj-badge{
-    position:absolute; top:14px; left:14px; background:var(--grad-brand); color:var(--ink); font-size:.68rem; font-weight:700;
-    padding:6px 12px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; z-index:2;
-    display:flex; align-items:center; gap:6px; box-shadow:0 6px 18px rgba(255,45,120,.35);
-  }
-  .proj-body{ padding:26px; display:flex; flex-direction:column; gap:12px; flex:1; }
-  .proj-body h3{ font-size:1.25rem; }
-  .proj-body p{ font-size:.88rem; color:rgba(244,241,234,.62); line-height:1.65; flex:1; }
-  .proj-tags{ display:flex; flex-wrap:wrap; gap:7px; }
-  .proj-tags span{ font-size:.68rem; padding:5px 11px; border-radius:999px; border:1px solid var(--glass-border-strong); opacity:.75; }
-  .proj-links{ display:flex; gap:16px; margin-top:6px; }
-  .proj-links a{ font-size:.82rem; display:flex; align-items:center; gap:6px; color:var(--accent-3); }
-  .proj-links a.disabled{ color:rgba(244,241,234,.3); pointer-events:none; }
-
-  /* ---------- timeline ---------- */
-  .timeline-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
-  @media (max-width:860px){ .timeline-wrap{ grid-template-columns:1fr; gap:70px; } }
-  .tl-title{ font-size:1.4rem; margin-bottom:36px; display:flex; align-items:center; gap:10px; }
-  .tl-title i{ color:var(--accent); }
-  .tl-item{ position:relative; padding-left:28px; padding-bottom:34px; border-left:1px solid var(--glass-border-strong); }
-  .tl-item:last-child{ padding-bottom:0; }
-  .tl-item::before{
-    content:''; position:absolute; left:-6px; top:2px; width:11px; height:11px; border-radius:50%;
-    background:var(--accent-3); box-shadow:0 0 0 4px rgba(11,13,18,1), 0 0 0 5px var(--glass-border-strong);
-  }
-  .tl-date{ font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--accent-3); margin-bottom:6px; }
-  .tl-item h4{ font-size:1.1rem; margin-bottom:4px; }
-  .tl-item h5{ font-size:.85rem; font-weight:400; color:rgba(244,241,234,.55); margin-bottom:10px; }
-  .tl-item p{ font-size:.88rem; color:rgba(244,241,234,.6); line-height:1.65; }
-  .tl-item .tl-links{ margin-top:10px; display:flex; gap:14px; }
-  .tl-item .tl-links a{ font-size:.8rem; color:var(--accent-3); display:flex; align-items:center; gap:6px; }
-
-  /* ---------- contact ---------- */
-  .contact-panel{ padding:64px; display:grid; grid-template-columns:1fr 1fr; gap:60px; }
-  @media (max-width:860px){ .contact-panel{ grid-template-columns:1fr; padding:36px; gap:40px; } }
-  .contact-panel h2{ font-size:clamp(2rem,4vw,3rem); margin-bottom:20px; }
-  .contact-panel > div > p{ color:rgba(244,241,234,.62); font-size:1rem; line-height:1.75; max-width:420px; margin-bottom:34px; }
-  .contact-item{ display:flex; align-items:center; gap:16px; margin-bottom:20px; }
-  .contact-item .ic{
-    width:44px;height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-    background:var(--glass-light); border:1px solid var(--glass-border); color:var(--accent-3);
-  }
-  .contact-item .label{ font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; opacity:.5; }
-  .contact-item .value{ font-size:.98rem; }
-  .socials{ display:flex; gap:12px; margin-top:30px; }
-  .socials a{
-    width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    border:1px solid var(--glass-border-strong); background:var(--glass-light);
-    transition: transform .4s var(--spring-out), background .4s var(--spring-soft), color .4s;
-  }
-  .socials a:hover{ background:var(--accent-3); color:var(--ink); transform:translateY(-4px) rotate(-6deg); }
-
-  form{ display:flex; flex-direction:column; gap:16px; }
-  .field{ position:relative; }
-  .field input, .field textarea{
-    width:100%; background:rgba(255,255,255,.04); border:1px solid var(--glass-border-strong); border-radius:14px;
-    padding:16px 18px; color:var(--paper); font-family:'Space Grotesk',sans-serif; font-size:.92rem;
-    transition: border-color .35s var(--spring-soft), background .35s;
-  }
-  .field textarea{ min-height:120px; resize:vertical; }
-  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--accent-3); background:rgba(255,255,255,.07); }
-  .field label{
-    position:absolute; left:18px; top:16px; font-size:.92rem; color:rgba(244,241,234,.4); pointer-events:none;
-    transition: transform .3s var(--spring-out), font-size .3s var(--spring-out), color .3s;
-  }
-  .field input:focus + label, .field input:not(:placeholder-shown) + label,
-  .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label{
-    transform:translateY(-30px); font-size:.7rem; color:var(--accent-3);
-  }
-  .btn-submit{
-    margin-top:6px; padding:16px; border:none; border-radius:14px; background:var(--paper); color:var(--ink);
-    font-weight:600; font-family:'Space Grotesk',sans-serif; font-size:.95rem; cursor:pointer;
-    transition: transform .35s var(--spring-out), box-shadow .35s var(--spring-out);
-  }
-  .btn-submit:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(244,241,234,.2); }
-  .btn-submit:active{ transform:scale(.98); }
-  .form-msg{ font-size:.85rem; color:var(--accent-3); padding:12px 0 0; opacity:0; transform:translateY(6px); transition:all .5s var(--spring-out); }
-  .form-msg.show{ opacity:1; transform:translateY(0); }
-
-  footer{ padding:50px 0 90px; text-align:center; }
-  footer p{ font-size:.8rem; opacity:.4; }
-
-  @media (prefers-reduced-motion: reduce){
-    .reveal{ transition:none !important; opacity:1 !important; transform:none !important; }
-    * { animation:none !important; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emanuel Vahos — Ingeniero de IA &amp; Fundador</title>
+  <meta name="description" content="Portafolio de Emanuel Vahos Villa: Ingeniero de IA en Konecto, Cofundador y CTO de LearnWay (Vizta), Fundador de Tevari y estudiante de Ingeniería en Ciencia de Datos (ITM)." />
+  <meta property="og:title" content="Emanuel Vahos — Ingeniero de IA &amp; Fundador" />
+  <meta property="og:description" content="Productos de datos y agentes de inteligencia artificial de la idea a producción." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="noise"></div>
-<div class="cursor-dot" id="cdot"></div>
-<div class="cursor-ring" id="cring"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="aurora-bg" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
 
-<header class="nav">
-  <a href="#top" class="nav-logo"><span class="dot"></span> EV.</a>
-  <nav class="links" id="navlinks">
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#conocimientos">Conocimientos</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#experiencia">Experiencia</a>
-  </nav>
-  <a href="#contacto" class="nav-cta magnetic">Hablemos</a>
-</header>
-
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-eyebrow"><span class="pulse"></span> Disponible para prácticas y proyectos freelance</div>
-    <h1>
-      <div class="line"><span>Datos que</span></div>
-      <div class="line"><span>cuentan <em>historias</em>,</span></div>
-      <div class="line"><span>IA que crea futuro.</span></div>
-    </h1>
-    <p class="hero-sub">Soy <strong>Emanuel Vahos Villa</strong>, estudiante de Ingeniería en Ciencia de Datos en el ITM, fundador de Learnway y Joven Investigador. Transformo datos crudos en decisiones e integro IA generativa y agentes en cada paso — desde el insight hasta el producto.</p>
-    <div class="hero-actions">
-      <a href="https://drive.google.com/file/d/10Q1TXOGcJdalrfi8TOzDR0DWOzXJg6By/view?usp=drive_link" target="_blank" class="btn-primary magnetic"><span>Ver CV</span><i class="fas fa-arrow-up-right-from-square"></i></a>
-      <a href="#proyectos" class="btn-ghost magnetic"><i class="fas fa-diagram-project"></i><span>Ver proyectos</span></a>
+<nav class="topnav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand"><span class="brand-dot" aria-hidden="true"></span>Emanuel Vahos</a>
+    <div class="nav-links">
+      <a href="#inicio" class="active" data-i18n="nav.home">Inicio</a>
+      <a href="#konecto" data-i18n="nav.role">Rol actual</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#trayectoria" data-i18n="nav.timeline">Trayectoria</a>
+      <a href="#certificaciones" data-i18n="nav.certs">Certificaciones</a>
+      <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a id="nav-cv-link" href="cv/CV_Emanuel_Vahos_ES.pdf" download class="nav-cv" data-i18n="nav.cv">CV ↓</a>
     </div>
   </div>
-  <div class="hero-stats">
-    <div class="stat"><b>2°</b><span>AWS CloudQuest</span></div>
-    <div class="stat"><b>1°</b><span>Hackathon Talento Tech</span></div>
-    <div class="stat"><b>1</b><span>SaaS B2B con cliente de pago</span></div>
-  </div>
-  <div class="hero-scroll"><div class="bar"></div> Scroll</div>
-</section>
+</nav>
 
-<section id="sobre-mi">
-  <div class="wrap">
-    <div class="section-head reveal">
+<main>
+  <!-- 1. HERO -->
+  <section id="inicio" class="hero">
+    <div>
+      <div class="pill"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="hero.pill">Ingeniero de IA en Konecto · Medellín, CO</span></div>
+      <h1 id="hero-title" aria-label="Emanuel Vahos">Emanuel Vahos</h1>
+      <p class="hero-role" data-i18n="hero.role">Ingeniero de IA · Fundador &amp; CTO</p>
+      <p class="hero-desc" data-i18n="hero.desc">Orquesto agentes de inteligencia artificial y construyo productos de datos y software SaaS de la idea a producción. Estudiante de Ingeniería en Ciencia de Datos (ITM).</p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn btn-primary" data-i18n="hero.ctaProjects">Explorar constelación ↓</a>
+        <a id="hero-cv-link" href="cv/CV_Emanuel_Vahos_ES.pdf" download class="btn btn-ghost" data-i18n="hero.ctaCv">Descargar CV (PDF)</a>
+      </div>
+      <div class="hero-meta">
+        <span class="hi" data-i18n="hero.tag1">Ingeniero de IA · Konecto</span>
+        <span data-i18n="hero.tag2">CTO · LearnWay (Vizta)</span>
+        <span data-i18n="hero.tag3">Fundador · Tevari</span>
+      </div>
+    </div>
+
+    <div class="constellation-wrap" aria-label="Constelación interactiva de proyectos">
+      <canvas id="constellation"></canvas>
+      <div class="constellation-hint">
+        <span id="const-status" data-i18n="const.hint">Pasa el cursor sobre un planeta</span>
+        <strong data-i18n="const.click">Clic → ir al proyecto</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FEATURED CURRENT ROLE: KONECTO -->
+  <section id="konecto" class="reveal" style="padding-top:16px;padding-bottom:36px;">
+    <div class="featured-role">
       <div>
-        <span class="section-tag">01 — Quién soy</span>
-        <h2>Un puente entre el <span class="hl">análisis riguroso</span> y la creatividad generativa.</h2>
-      </div>
-      <p>Un año en Francia me enseñó a ver los datos desde otra cultura. Hoy combino eso con analítica aplicada en Colombia.</p>
-    </div>
-
-    <div class="bento reveal stagger">
-      <div class="cell glass cell-photo span-3" style="--i:0">
-        <img src="img/fotocv.jpg" alt="Emanuel Vahos Villa">
-        <div>
-          <div class="role">Medellín, Colombia</div>
-          <h3>Emanuel Vahos Villa</h3>
+        <div class="fr-top">
+          <span class="fr-badge" data-i18n="konecto.badge">ROL ACTUAL</span>
+          <span class="fr-date" data-i18n="konecto.date">Nov 2026 – Actualidad</span>
+        </div>
+        <h2 class="fr-title" data-i18n="konecto.title">Ingeniero de Inteligencia Artificial — Konecto</h2>
+        <p class="fr-desc" data-i18n="konecto.desc">Diseño, desarrollo y orquestación de agentes de IA en producción. Trabajo en arquitecturas híbridas que combinan enrutamiento determinista, modelos de lenguaje (LLMs), ejecución de herramientas y capas de validación para lograr sistemas conversacionales confiables y auditables.</p>
+        <div class="chips">
+          <span class="chip" data-i18n="konecto.c1">Orquestación de Agentes</span>
+          <span class="chip">Python · FastAPI</span>
+          <span class="chip">LLMs &amp; Tool Calling</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip" data-i18n="konecto.c5">Validación Determinista</span>
         </div>
       </div>
-      <div class="cell glass cell-cta span-3" style="--i:1">
-        <i class="fas fa-bolt"></i>
-        <h3 style="font-size:1.1rem;">Estancia académica en Francia</h3>
-        <p style="font-size:.85rem;color:rgba(244,241,234,.6);">Un año expandiendo mi visión de los datos y la cultura profesional europea.</p>
-      </div>
-      <div class="cell glass cell-bio span-4" style="--i:2">
-        <p>Futuro ingeniero en ciencia de datos del ITM y fundador de <b>Learnway</b>, donde construyo software para el mercado colombiano. Como Joven Investigador desarrollo un sistema de alerta temprana de <b>deserción estudiantil</b>. Ganador del <b>Hackathon Talento Tech</b>, siempre buscando aplicar mis habilidades para generar <b>soluciones de impacto real</b>.</p>
-      </div>
-      <div class="cell glass cell-lang span-2" style="--i:3">
-        <div class="lang-row"><span>Español</span><div class="lang-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-        <div class="lang-row"><span>Inglés</span><div class="lang-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-        <div class="lang-row"><span>Francés</span><div class="lang-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-      </div>
-      <div class="cell glass cell-quote span-6" style="--i:4">
-        <q>"Los datos no mienten, pero necesitan a alguien que sepa hacerles la pregunta correcta."</q>
+      <div class="fr-pillars">
+        <div class="fr-pillar"><i aria-hidden="true"></i><span data-i18n="konecto.p1">Orquestación multi-paso de agentes de IA</span></div>
+        <div class="fr-pillar"><i aria-hidden="true"></i><span data-i18n="konecto.p2">Arquitecturas híbridas: router + LLM + verificación</span></div>
+        <div class="fr-pillar"><i aria-hidden="true"></i><span data-i18n="konecto.p3">Integración con datos y backends en producción</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="conocimientos">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-tag">02 — Stack</span>
-        <h2>Herramientas que domino, <span class="hl">mezcladas con curiosidad</span> constante.</h2>
-      </div>
-      <p>De la limpieza de datos al despliegue de insights, con IA generativa integrada en el flujo.</p>
+  <!-- 3. ACHIEVEMENTS -->
+  <section id="logros" class="reveal" style="padding-top:28px;padding-bottom:44px;">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" data-count="2">0</div><div class="stat-label" data-i18n="stat.1">Podios en hackathones ITM (1er y 2do puesto)</div></div>
+      <div class="stat-card"><div class="stat-num" data-count="6">0</div><div class="stat-label" data-i18n="stat.2">Proyectos destacados de IA, SaaS y datos</div></div>
+      <div class="stat-card"><div class="stat-num" data-count="40" data-suffix="+">0</div><div class="stat-label" data-i18n="stat.3">Certificaciones (IBM, Google, AWS, Azure)</div></div>
+      <div class="stat-card"><div class="stat-num" data-count="1">0</div><div class="stat-label" data-i18n="stat.4">Startup de IA fundada en Chile (Tevari)</div></div>
     </div>
-    <div class="skills-grid reveal stagger" id="skillsGrid">
-      <div class="skill-tile glass" style="--i:0" data-level="85"><div class="top"><h4>Python</h4><i class="fab fa-python"></i></div><div class="level">Intermedio-Alto</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:1" data-level="88"><div class="top"><h4>Análisis de Datos</h4><i class="fas fa-chart-line"></i></div><div class="level">Avanzado</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:2" data-level="80"><div class="top"><h4>Power BI</h4><i class="fas fa-chart-pie"></i></div><div class="level">Intermedio-Alto</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:3" data-level="75"><div class="top"><h4>SQL</h4><i class="fas fa-database"></i></div><div class="level">Intermedio</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:4" data-level="70"><div class="top"><h4>Machine Learning</h4><i class="fas fa-brain"></i></div><div class="level">Intermedio</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:5" data-level="78"><div class="top"><h4>IA Generativa</h4><i class="fas fa-sparkles"></i></div><div class="level">Intermedio-Alto</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:6" data-level="85"><div class="top"><h4>Excel Avanzado</h4><i class="fas fa-table-cells"></i></div><div class="level">Intermedio-Alto</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:7" data-level="82"><div class="top"><h4>Visualización</h4><i class="fas fa-chart-simple"></i></div><div class="level">Intermedio-Alto</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:8" data-level="72"><div class="top"><h4>Agentes de IA (LangGraph)</h4><i class="fas fa-robot"></i></div><div class="level">Intermedio</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:9" data-level="68"><div class="top"><h4>React / Next.js</h4><i class="fas fa-code"></i></div><div class="level">Intermedio</div><div class="meter"><i></i></div></div>
-      <div class="skill-tile glass" style="--i:10" data-level="65"><div class="top"><h4>Cloud (AWS, Azure)</h4><i class="fas fa-cloud"></i></div><div class="level">Intermedio</div><div class="meter"><i></i></div></div>
+  </section>
+
+  <!-- 4. PROJECTS -->
+  <section id="proyectos">
+    <span class="sec-eyebrow" data-i18n="proj.eyebrow">Proyectos destacados</span>
+    <h2 class="sec-title" data-i18n="proj.title">De la arquitectura a producción</h2>
+    <p class="sec-sub" data-i18n="proj.sub">Ordenados por impacto y evolución. Haz clic en cualquier tarjeta para abrir su ficha técnica y enlace en vivo.</p>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- 5. TIMELINE -->
+  <section id="trayectoria" class="reveal">
+    <span class="sec-eyebrow" data-i18n="tl.eyebrow">Trayectoria y reconocimientos</span>
+    <h2 class="sec-title" data-i18n="tl.title">Experiencia y logros clave</h2>
+    <p class="sec-sub" data-i18n="tl.sub">Roles de ingeniería, empresas fundadas, hackathones y proyectos premiados.</p>
+    <div class="timeline" id="timeline">
+      <div class="timeline-track" aria-hidden="true"><div class="timeline-fill" id="tl-fill"></div></div>
+      <div id="timeline-items" style="display:flex;flex-direction:column;gap:18px;"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="proyectos">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-tag">03 — Trabajo</span>
-        <h2>Proyectos y <span class="hl">logros que respaldan</span> el discurso.</h2>
-      </div>
-      <p>Cada tarjeta es una decisión real tomada con datos reales.</p>
+  <!-- 6. TECH STACK -->
+  <section id="stack" class="reveal">
+    <span class="sec-eyebrow" data-i18n="stack.eyebrow">Stack tecnológico</span>
+    <h2 class="sec-title" data-i18n="stack.title">Herramientas con las que construyo</h2>
+    <div class="marquee-wrap" aria-label="Tecnologías">
+      <div class="marquee-row" id="m-row-1"></div>
+      <div class="marquee-row rev" id="m-row-2"></div>
     </div>
-    <div class="projects-grid reveal stagger" id="projGrid">
+  </section>
 
-      <div class="proj-card tilt" style="--i:0">
-        <div class="inner">
-          <div class="proj-media" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg, rgba(124,58,237,.22), rgba(255,45,120,.12));">
-            <span class="proj-badge"><i class="fas fa-rocket"></i>Producto</span>
-            <i class="fas fa-people-group" style="font-size:2.4rem;color:var(--accent-3);"></i>
-          </div>
-          <div class="proj-body">
-            <h3>Vizta — SaaS B2B de personal de campo</h3>
-            <p>Plataforma de Learnway para gestionar personal operativo y entregar informes de calidad a clientes finales. Opera con una empresa de aseo de pago y está en lanzamiento comercial.</p>
-            <div class="proj-tags"><span>SaaS B2B</span><span>Next.js</span><span>Producto</span></div>
-            <div class="proj-links">
-              <a href="https://vizta.learnway.co" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Ver sitio</a>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- 7. CERTIFICATIONS (WITH REAL IMAGES) -->
+  <section id="certificaciones" class="reveal">
+    <span class="sec-eyebrow" data-i18n="cert.eyebrow">Formación continua</span>
+    <h2 class="sec-title" data-i18n="cert.title">Certificaciones y reconocimientos (40+)</h2>
+    <p class="sec-sub" data-i18n="cert.sub">Selección de credenciales clave en IA generativa, ciencia de datos y nube. Haz clic en las tarjetas con imagen para ampliar el certificado.</p>
+    <div class="certs-grid" id="certs-grid"></div>
+  </section>
 
-      <div class="proj-card tilt" style="--i:1">
-        <div class="inner">
-          <div class="proj-media" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg, rgba(0,229,255,.16), rgba(124,58,237,.14));">
-            <span class="proj-badge"><i class="fas fa-flask"></i>Investigación</span>
-            <i class="fas fa-user-graduate" style="font-size:2.4rem;color:var(--accent-3);"></i>
-          </div>
-          <div class="proj-body">
-            <h3>Alerta temprana de deserción estudiantil</h3>
-            <p>Proyecto como Joven Investigador del ITM: analítica e IA para predecir el riesgo de deserción en ingenierías, con 4 fuentes institucionales (2018–2026) y un dashboard administrativo en React + FastAPI.</p>
-            <div class="proj-tags"><span>Machine Learning</span><span>Python</span><span>FastAPI</span></div>
-            <div class="proj-links"><a class="disabled"><i class="fas fa-hourglass-half"></i>En desarrollo</a></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:2">
-        <div class="inner">
-          <div class="proj-media" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg, rgba(255,45,120,.18), rgba(255,176,32,.12));">
-            <span class="proj-badge"><i class="fas fa-robot"></i>Agente IA</span>
-            <i class="fas fa-comments" style="font-size:2.4rem;color:var(--accent-3);"></i>
-          </div>
-          <div class="proj-body">
-            <h3>Charlotte — asistente personal con IA</h3>
-            <p>Asistente en WhatsApp construido con LangGraph y FastAPI sobre Llama 3.1 70B, con automatizaciones diarias como el briefing matutino. Lo uso a diario.</p>
-            <div class="proj-tags"><span>LangGraph</span><span>FastAPI</span><span>Node.js</span></div>
-            <div class="proj-links"><a class="disabled"><i class="fas fa-lock"></i>Uso personal</a></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:3">
-        <div class="inner">
-          <div class="proj-media" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg, rgba(212,255,63,.12), rgba(0,229,255,.14));">
-            <span class="proj-badge"><i class="fas fa-robot"></i>Agente IA</span>
-            <i class="fas fa-phone-volume" style="font-size:2.4rem;color:var(--accent-3);"></i>
-          </div>
-          <div class="proj-body">
-            <h3>Agente de voz de seguimiento postoperatorio</h3>
-            <p>Agente conversacional de voz que hace seguimiento a pacientes tras una cirugía, accesible como llamada web desde el navegador.</p>
-            <div class="proj-tags"><span>IA de voz</span><span>LangGraph</span><span>Web</span></div>
-            <div class="proj-links">
-              <a href="https://postoperatorio.learnway.co/llamada" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Probar demo</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:0">
-        <div class="inner">
-          <div class="proj-media"><span class="proj-badge"><i class="fas fa-trophy"></i>Logro</span><img src="img/hackatoningelean.png" alt="Primer puesto Hackathon Talento Tech"></div>
-          <div class="proj-body">
-            <h3>Primer Puesto Hackathon</h3>
-            <p>Solución "NiloBot" para análisis de datos urbanos — ganadora del Hackathon del programa Talento Tech.</p>
-            <div class="proj-tags"><span>Python</span><span>Datos</span><span>Innovación</span></div>
-            <div class="proj-links">
-              <a href="https://www.linkedin.com/posts/emanuel-vahos-7aa3852b0_del-reto-a-la-soluci%C3%B3n-as%C3%AD-naci%C3%B3-nilobot-activity-7332838479225122817-Mb61" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Certificado</a>
-              <a href="https://github.com/lladinog/sintax-error" target="_blank"><i class="fab fa-github"></i>Repo</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:1">
-        <div class="inner">
-          <div class="proj-media"><img src="img/proyectopowerbi.png" alt="Dashboard Power BI"></div>
-          <div class="proj-body">
-            <h3>Dashboard Analítico</h3>
-            <p>Dashboard interactivo en Power BI para visualizar KPIs y tendencias de negocio en tiempo real.</p>
-            <div class="proj-tags"><span>Power BI</span><span>DAX</span><span>SQL</span></div>
-            <div class="proj-links">
-              <a href="https://app.powerbi.com/groups/me/reports/5bcb1278-e7ed-4d66-a19d-c9c718b57318/06609d63d530e9f70eca?experience=power-bi" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Ver proyecto</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:2">
-        <div class="inner">
-          <div class="proj-media"><span class="proj-badge"><i class="fas fa-trophy"></i>Logro</span><img src="img/Especialización en IA generativa para científicos de datos.png" alt="AWS CloudQuest"></div>
-          <div class="proj-body">
-            <h3>Segundo Puesto AWS CloudQuest</h3>
-            <p>2º lugar entre más de 100 participantes en la competencia cloud de la comunidad ITM.</p>
-            <div class="proj-tags"><span>AWS</span><span>Cloud</span><span>Arquitectura</span></div>
-            <div class="proj-links">
-              <a href="https://www.linkedin.com/posts/emanuel-vahos-7aa3852b0_aws-cloudcomputing-itmsomoslau-activity-7371940747090104321-obx6" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Ver publicación</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:3">
-        <div class="inner">
-          <div class="proj-media"><img src="img/Especialización en IA generativa para científicos de datos.png" alt="Generative AI for Data Scientists"></div>
-          <div class="proj-body">
-            <h3>Generative AI for Data Scientists</h3>
-            <p>Diferenciación entre IA generativa/discriminativa, prompt engineering y modelos aplicados al pipeline de datos.</p>
-            <div class="proj-tags"><span>Python</span><span>TensorFlow</span><span>IA Generativa</span></div>
-            <div class="proj-links">
-              <a href="https://drive.google.com/drive/folders/1bdKjEWHoIjXJIN64k-41KtD5G_tOgIgP?usp=drive_link" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Ver proyecto</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card tilt" style="--i:4">
-        <div class="inner">
-          <div class="proj-media"><img src="img/proyectopowerbi.png" alt="Amor y Amistad ITM Fenalco"></div>
-          <div class="proj-body">
-            <h3>Datos del Amor y la Amistad</h3>
-            <p>Investigación ITM + Fenalco sobre hábitos de consumo, revelando patrones de gasto y preferencias de compra.</p>
-            <div class="proj-tags"><span>Power BI</span><span>Análisis</span><span>Visualización</span></div>
-            <div class="proj-links">
-              <a href="https://www.itm.edu.co/noticias-principales/la-alianza-entre-el-itm-y-fenalco-revela-las-tendencias-para-amor-y-amistad/" target="_blank"><i class="fas fa-newspaper"></i>Noticia</a>
-              <a href="https://www.fenalcoantioquia.com/blogs/post/amor-y-amistad" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i>Ver</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="experiencia">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-tag">04 — Trayectoria</span>
-        <h2>Experiencia y <span class="hl">formación en constante</span> crecimiento.</h2>
-      </div>
-      <p>Aprendizaje formal y logros que lo validan en el camino.</p>
-    </div>
-    <div class="timeline-wrap reveal">
-      <div>
-        <h3 class="tl-title"><i class="fas fa-briefcase"></i> Experiencia</h3>
-        <div class="tl-item">
-          <div class="tl-date">En curso</div>
-          <h4>Fundador</h4>
-          <h5>Learnway — Vizta, SaaS B2B</h5>
-          <p>Diseño y lanzo Vizta, plataforma de gestión de personal de campo con una empresa de aseo como cliente de pago, y lidero la salida al mercado.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Hasta dic. 2026</div>
-          <h4>Joven Investigador e Innovador</h4>
-          <h5>ITM — Máquinas Inteligentes y Reconocimiento de Patrones</h5>
-          <p>Sistema de analítica e IA para predecir deserción estudiantil y generar alertas tempranas, dentro del Semillero Data + Stem.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2024 — Presente</div>
-          <h4>Estudiante ITM</h4>
-          <h5>Ingeniería en Ciencia de Datos</h5>
-          <p>Análisis de datos para decisiones empresariales, desarrollo de dashboards y reportes con Power BI y Python.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2025</div>
-          <h4>Segundo Puesto AWS CloudQuest</h4>
-          <h5>AWS</h5>
-          <p>Reconocimiento por desempeño destacado en servicios cloud de Amazon.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2025</div>
-          <h4>Primer Puesto Hackathon</h4>
-          <h5>Talento Tech</h5>
-          <p>Primer lugar desarrollando soluciones innovadoras de análisis de datos.</p>
-          <div class="tl-links">
-            <a href="https://www.linkedin.com/posts/emanuel-vahos-7aa3852b0_del-reto-a-la-soluci%C3%B3n-as%C3%AD-naci%C3%B3-nilobot-activity-7332838479225122817-Mb61" target="_blank"><i class="fas fa-trophy"></i>Certificado</a>
-            <a href="https://github.com/lladinog/sintax-error" target="_blank"><i class="fab fa-github"></i>Repo</a>
-          </div>
+  <!-- 8. ABOUT ME -->
+  <section id="sobre-mi" class="reveal">
+    <div class="about-grid">
+      <div class="avatar-orbit">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <div class="orbit-ring r2" aria-hidden="true"></div>
+        <div class="avatar-photo">
+          <img src="img/fotocv.jpg" alt="Emanuel Vahos Villa" loading="lazy" />
         </div>
       </div>
       <div>
-        <h3 class="tl-title"><i class="fas fa-graduation-cap"></i> Educación</h3>
-        <div class="tl-item">
-          <div class="tl-date">2024 — Presente</div>
-          <h4>Ingeniería en Ciencia de Datos</h4>
-          <h5>Instituto Tecnológico Metropolitano (ITM)</h5>
-          <p>Formación en análisis de datos, estadística, programación y machine learning.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2024</div>
-          <h4>Certificado en Análisis de Datos</h4>
-          <h5>Google</h5>
-          <p>Herramientas analíticas, visualización de datos y toma de decisiones basada en datos.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2025</div>
-          <h4>Especialización en IA Generativa</h4>
-          <h5>IBM</h5>
-          <p>Desarrollo y aplicación de modelos avanzados de IA generativa para ciencia de datos.</p>
-        </div>
+        <span class="sec-eyebrow" data-i18n="about.eyebrow">Sobre mí</span>
+        <h2 class="sec-title" data-i18n="about.title">Ingeniería con visión de negocio</h2>
+        <p style="color:var(--muted);font-size:15px;margin-bottom:12px;" data-i18n="about.p1">Soy Emanuel Vahos Villa, Ingeniero de IA en Konecto y estudiante de Ingeniería en Ciencia de Datos en el ITM (Medellín, Colombia). Combino el rigor técnico en agentes de inteligencia artificial, datos y arquitectura de software con la experiencia real de fundar productos, hablar con clientes y llevar soluciones a producción.</p>
+        <p style="color:var(--muted);font-size:15px;" data-i18n="about.p2">Me enfoco en sistemas agénticos confiables, plataformas SaaS escalables y visualizaciones de datos que ayudan a tomar mejores decisiones. Hablo español, inglés y francés.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contacto">
-  <div class="wrap">
-    <div class="contact-panel glass reveal">
+  <!-- 9. CONTACT -->
+  <section id="contacto" class="reveal">
+    <div class="contact-box">
+      <span class="sec-eyebrow" data-i18n="contact.eyebrow">Contacto</span>
+      <h2 data-i18n="contact.title">Construyamos algo memorable</h2>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto;" data-i18n="contact.sub">¿Tienes un proyecto de IA, un reto de producto o quieres conectar para 2027? Escríbeme directo o descarga mi hoja de vida actualizada.</p>
+      <div class="contact-links">
+        <button type="button" class="btn btn-primary" id="copy-email" data-i18n="contact.copy">Copiar emanuelvahosv@gmail.com</button>
+        <a href="https://www.linkedin.com/in/emanuel-vahos-7aa3852b0" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="https://github.com/emanuelvahos" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+      <div class="cv-row">
+        <a href="cv/CV_Emanuel_Vahos_ES.pdf" download>↓ CV Español (PDF)</a>
+        <a href="cv/CV_Emanuel_Vahos_EN.pdf" download>↓ Resume English (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="footer.text">Emanuel Vahos Villa · Medellín, Colombia · Ingeniero de IA &amp; Fundador</span>
+</footer>
+
+<!-- Project Detail Modal -->
+<dialog id="proj-modal" closedby="any" aria-labelledby="dlg-title">
+  <div class="dlg-inner">
+    <div class="dlg-head">
       <div>
-        <span class="section-tag">05 — Contacto</span>
-        <h2>Construyamos algo con <span class="grad-text">datos</span>.</h2>
-        <p>¿Un proyecto, una práctica o solo quieres hablar de IA generativa? Escríbeme.</p>
-        <div class="contact-item"><div class="ic"><i class="fas fa-envelope"></i></div><div><div class="label">Email</div><div class="value">emanuelvahosv@gmail.com</div></div></div>
-        <div class="contact-item"><div class="ic"><i class="fas fa-phone"></i></div><div><div class="label">Teléfono</div><div class="value">+57 305 735 6068</div></div></div>
-        <div class="contact-item"><div class="ic"><i class="fas fa-location-dot"></i></div><div><div class="label">Ubicación</div><div class="value">Medellín, Colombia</div></div></div>
-        <div class="socials">
-          <a href="https://www.linkedin.com/in/emanuel-vahos-7aa3852b0" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/emanuelvahos" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.instagram.com/emanuelvahos" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
+        <div id="dlg-badge" style="font-family:var(--mono);font-size:12px;color:var(--teal);margin-bottom:4px;"></div>
+        <h3 id="dlg-title" style="font-family:var(--serif);font-size:28px;"></h3>
       </div>
-      <form id="contact-form">
-        <div class="field"><input type="text" id="nombre" placeholder=" " required><label>Nombre</label></div>
-        <div class="field"><input type="email" id="email" placeholder=" " required><label>Email</label></div>
-        <div class="field"><input type="text" id="asunto" placeholder=" "><label>Asunto</label></div>
-        <div class="field"><textarea id="mensaje" placeholder=" " required></textarea><label>Mensaje</label></div>
-        <button type="submit" class="btn-submit magnetic">Enviar mensaje</button>
-        <div class="form-msg" id="formMsg">¡Mensaje enviado! Te responderé pronto.</div>
-      </form>
+      <form method="dialog"><button class="dlg-close" aria-label="Cerrar">×</button></form>
+    </div>
+    <div class="dlg-body">
+      <p id="dlg-desc"></p>
+      <div class="dlg-meta" id="dlg-details"></div>
+      <div class="chips" id="dlg-stack" style="margin-bottom:18px;"></div>
+      <div id="dlg-links" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;"></div>
     </div>
   </div>
-</section>
+</dialog>
 
-<footer><p>© 2026 Emanuel Vahos Villa — Diseñado con curiosidad y datos.</p></footer>
+<!-- Certificate Lightbox Modal -->
+<dialog id="img-modal" class="img-dialog" closedby="any" aria-labelledby="img-dlg-title">
+  <div class="dlg-inner">
+    <div class="dlg-head">
+      <h3 id="img-dlg-title" style="font-family:var(--serif);font-size:22px;"></h3>
+      <form method="dialog"><button class="dlg-close" aria-label="Cerrar">×</button></form>
+    </div>
+    <img id="img-dlg-src" class="lightbox-img" src="" alt="" />
+  </div>
+</dialog>
 
-<script>
-/* ---------------- spring physics engine ---------------- */
-function createSpring(stiffness, damping, mass){
-  mass = mass || 1;
-  let pos = 0, vel = 0, target = 0;
-  return {
-    set(t){ target = t; },
-    tick(dt){
-      const Fspring = -stiffness * (pos - target);
-      const Fdamp = -damping * vel;
-      const acc = (Fspring + Fdamp) / mass;
-      vel += acc * dt;
-      pos += vel * dt;
-      return pos;
-    },
-    get value(){ return pos; }
-  };
-}
-
-/* ---- custom cursor ---- */
-const cdot = document.getElementById('cdot');
-const cring = document.getElementById('cring');
-let mx=innerWidth/2, my=innerHeight/2;
-const ringSpringX = createSpring(300,30);
-const ringSpringY = createSpring(300,30);
-window.addEventListener('mousemove', e=>{
-  mx=e.clientX; my=e.clientY;
-  cdot.style.left = mx+'px'; cdot.style.top = my+'px';
-  ringSpringX.set(mx); ringSpringY.set(my);
-});
-let last = performance.now();
-function raf(now){
-  const dt = Math.min((now-last)/1000, 0.032); last=now;
-  ringSpringX.tick(dt); ringSpringY.tick(dt);
-  cring.style.left = ringSpringX.value+'px';
-  cring.style.top = ringSpringY.value+'px';
-  requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
-document.querySelectorAll('a, button, .tilt, .skill-tile').forEach(el=>{
-  el.addEventListener('mouseenter', ()=>document.body.classList.add('cursor-hover'));
-  el.addEventListener('mouseleave', ()=>document.body.classList.remove('cursor-hover'));
-});
-
-/* ---- magnetic buttons (spring pull toward cursor) ---- */
-document.querySelectorAll('.magnetic').forEach(btn=>{
-  const sx = createSpring(300,20), sy = createSpring(300,20);
-  let raf2;
-  btn.addEventListener('mousemove', e=>{
-    const r = btn.getBoundingClientRect();
-    sx.set((e.clientX - r.left - r.width/2) * 0.35);
-    sy.set((e.clientY - r.top - r.height/2) * 0.35);
-  });
-  btn.addEventListener('mouseleave', ()=>{ sx.set(0); sy.set(0); });
-  let t0 = performance.now();
-  (function loop(now){
-    const dt = Math.min((now-t0)/1000,0.032); t0=now;
-    sx.tick(dt); sy.tick(dt);
-    btn.style.transform = `translate(${sx.value}px, ${sy.value}px)`;
-    requestAnimationFrame(loop);
-  })(t0);
-});
-
-/* ---- tilt on project cards (spring based 3D) ---- */
-document.querySelectorAll('.tilt').forEach(card=>{
-  const rx = createSpring(300,30), ry = createSpring(300,30), sc = createSpring(300,30);
-  card.addEventListener('mousemove', e=>{
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left)/r.width - 0.5;
-    const py = (e.clientY - r.top)/r.height - 0.5;
-    ry.set(px * 14); rx.set(-py * 14); sc.set(1);
-  });
-  card.addEventListener('mouseleave', ()=>{ rx.set(0); ry.set(0); sc.set(0); });
-  let t0=performance.now();
-  (function loop(now){
-    const dt = Math.min((now-t0)/1000,0.032); t0=now;
-    rx.tick(dt); ry.tick(dt); sc.tick(dt);
-    const scale = 1 + sc.value*0.02;
-    card.style.transform = `perspective(900px) rotateX(${rx.value}deg) rotateY(${ry.value}deg) scale(${scale})`;
-    requestAnimationFrame(loop);
-  })(t0);
-});
-
-/* ---- scroll reveal + stagger ---- */
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-},{ threshold:0.15 });
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ---- hero title char/word stagger ---- */
-document.querySelectorAll('.hero h1 .line span').forEach((span,i)=>{
-  span.style.transform = 'translateY(110%)';
-  span.style.transition = `transform 1s cubic-bezier(0.16,1,0.3,1) ${0.15 + i*0.12}s`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ span.style.transform='translateY(0)'; }));
-});
-
-/* ---- skill meters fill on view ---- */
-const skillIo = new IntersectionObserver(entries=>{
-  entries.forEach(en=>{
-    if(en.isIntersecting){
-      const bar = en.target.querySelector('.meter i');
-      bar.style.width = en.target.dataset.level + '%';
-      skillIo.unobserve(en.target);
-    }
-  });
-},{ threshold:0.4 });
-document.querySelectorAll('.skill-tile').forEach(el=>skillIo.observe(el));
-
-/* ---- nav active link on scroll ---- */
-const navA = document.querySelectorAll('nav.links a');
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', ()=>{
-  let current='';
-  sections.forEach(s=>{ if(scrollY >= s.offsetTop - 240) current = s.id; });
-  navA.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#'+current));
-});
-
-/* ---- smooth anchor scroll ---- */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click', e=>{
-    const target = document.querySelector(a.getAttribute('href'));
-    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
-  });
-});
-
-/* ---- contact form (opens the visitor's mail client with the message prefilled) ---- */
-const form = document.getElementById('contact-form');
-const msg = document.getElementById('formMsg');
-form.addEventListener('submit', e=>{
-  e.preventDefault();
-  const btn = form.querySelector('.btn-submit');
-  const original = btn.textContent;
-  const nombre = document.getElementById('nombre').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const asunto = document.getElementById('asunto').value.trim() || 'Contacto desde tu portfolio';
-  const mensaje = document.getElementById('mensaje').value.trim();
-  const cuerpo = mensaje + '\n\n— ' + nombre + ' (' + email + ')';
-  btn.textContent = 'Abriendo tu correo...';
-  setTimeout(()=>{
-    window.location.href = 'mailto:emanuelvahosv@gmail.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
-    btn.textContent = original;
-    form.reset();
-    msg.textContent = 'Se abrió tu cliente de correo con el mensaje listo para enviar.';
-    msg.classList.add('show');
-    setTimeout(()=>msg.classList.remove('show'), 6000);
-  }, 700);
-});
-</script>
+<script src="app.js"></script>
 </body>
 </html>
