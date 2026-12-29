@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emanuel Vahos — Ingeniero de IA &amp; Fundador</title>
-  <meta name="description" content="Portafolio de Emanuel Vahos Villa: Ingeniero de IA en Konecto, Cofundador y CTO de LearnWay (Vizta), Fundador de Tevari y estudiante de Ingeniería en Ciencia de Datos (ITM)." />
-  <meta property="og:title" content="Emanuel Vahos — Ingeniero de IA &amp; Fundador" />
+  <title>Emanuel Vahos — Ingeniero de IA &amp; Cofundador</title>
+  <meta name="description" content="Portafolio de Emanuel Vahos Villa: Ingeniero de IA en Konecto, Cofundador y CTO de LearnWay (Vizta), Cofundador de Tevari y estudiante de Ingeniería en Ciencia de Datos (ITM)." />
+  <meta property="og:title" content="Emanuel Vahos — Ingeniero de IA &amp; Cofundador" />
   <meta property="og:description" content="Productos de datos y agentes de inteligencia artificial de la idea a producción." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="styles.css" />
@@ -34,7 +34,17 @@
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <a id="nav-cv-link" href="cv/CV_Emanuel_Vahos_ES.pdf" download class="nav-cv" data-i18n="nav.cv">CV ↓</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menú">☰</button>
     </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#inicio" data-i18n="nav.home">Inicio</a>
+    <a href="#konecto" data-i18n="nav.role">Rol actual</a>
+    <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a href="#trayectoria" data-i18n="nav.timeline">Trayectoria</a>
+    <a href="#certificaciones" data-i18n="nav.certs">Certificaciones</a>
+    <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+    <a href="#contacto" data-i18n="nav.contact">Contacto</a>
   </div>
 </nav>
 
@@ -44,7 +54,7 @@
     <div>
       <div class="pill"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="hero.pill">Ingeniero de IA en Konecto · Medellín, CO</span></div>
       <h1 id="hero-title" aria-label="Emanuel Vahos">Emanuel Vahos</h1>
-      <p class="hero-role" data-i18n="hero.role">Ingeniero de IA · Fundador &amp; CTO</p>
+      <p class="hero-role" data-i18n="hero.role">Ingeniero de IA · Cofundador &amp; CTO</p>
       <p class="hero-desc" data-i18n="hero.desc">Orquesto agentes de inteligencia artificial y construyo productos de datos y software SaaS de la idea a producción. Estudiante de Ingeniería en Ciencia de Datos (ITM).</p>
       <div class="hero-actions">
         <a href="#proyectos" class="btn btn-primary" data-i18n="hero.ctaProjects">Explorar constelación ↓</a>
@@ -53,7 +63,7 @@
       <div class="hero-meta">
         <span class="hi" data-i18n="hero.tag1">Ingeniero de IA · Konecto</span>
         <span data-i18n="hero.tag2">CTO · LearnWay (Vizta)</span>
-        <span data-i18n="hero.tag3">Fundador · Tevari</span>
+        <span data-i18n="hero.tag3">Cofundador · Tevari</span>
       </div>
     </div>
 
@@ -98,7 +108,7 @@
       <div class="stat-card"><div class="stat-num" data-count="2">0</div><div class="stat-label" data-i18n="stat.1">Podios en hackathones ITM (1er y 2do puesto)</div></div>
       <div class="stat-card"><div class="stat-num" data-count="6">0</div><div class="stat-label" data-i18n="stat.2">Proyectos destacados de IA, SaaS y datos</div></div>
       <div class="stat-card"><div class="stat-num" data-count="40" data-suffix="+">0</div><div class="stat-label" data-i18n="stat.3">Certificaciones (IBM, Google, AWS, Azure)</div></div>
-      <div class="stat-card"><div class="stat-num" data-count="1">0</div><div class="stat-label" data-i18n="stat.4">Startup de IA fundada en Chile (Tevari)</div></div>
+      <div class="stat-card"><div class="stat-num" data-count="1">0</div><div class="stat-label" data-i18n="stat.4">Startup de IA cofundada en Chile (Tevari)</div></div>
     </div>
   </section>
 
@@ -114,7 +124,7 @@
   <section id="trayectoria" class="reveal">
     <span class="sec-eyebrow" data-i18n="tl.eyebrow">Trayectoria y reconocimientos</span>
     <h2 class="sec-title" data-i18n="tl.title">Experiencia y logros clave</h2>
-    <p class="sec-sub" data-i18n="tl.sub">Roles de ingeniería, empresas fundadas, hackathones y proyectos premiados.</p>
+    <p class="sec-sub" data-i18n="tl.sub">Roles de ingeniería, empresas cofundadas, hackathones y proyectos premiados.</p>
     <div class="timeline" id="timeline">
       <div class="timeline-track" aria-hidden="true"><div class="timeline-fill" id="tl-fill"></div></div>
       <div id="timeline-items" style="display:flex;flex-direction:column;gap:18px;"></div>
@@ -135,8 +145,19 @@
   <section id="certificaciones" class="reveal">
     <span class="sec-eyebrow" data-i18n="cert.eyebrow">Formación continua</span>
     <h2 class="sec-title" data-i18n="cert.title">Certificaciones y reconocimientos (40+)</h2>
-    <p class="sec-sub" data-i18n="cert.sub">Selección de credenciales clave en IA generativa, ciencia de datos y nube. Haz clic en las tarjetas con imagen para ampliar el certificado.</p>
+    <p class="sec-sub" data-i18n="cert.sub">Selección de credenciales clave en IA generativa, ciencia de datos y nube. Haz clic en cualquier tarjeta para ampliar el certificado.</p>
     <div class="certs-grid" id="certs-grid"></div>
+    <div class="extra-certs">
+      <div class="extra-certs-title" data-i18n="cert.more">Otras credenciales destacadas</div>
+      <div class="chips">
+        <span class="chip">IBM AI Developer Professional Certificate</span>
+        <span class="chip">Google Advanced Data Analytics</span>
+        <span class="chip">Microsoft Certified: Azure Fundamentals</span>
+        <span class="chip">AWS Cloud Practitioner (Cloud Quest)</span>
+        <span class="chip">AWS Academy Cloud Foundations</span>
+        <span class="chip">IBM Generative AI for Data Analysts</span>
+      </div>
+    </div>
   </section>
 
   <!-- 8. ABOUT ME -->
@@ -152,7 +173,7 @@
       <div>
         <span class="sec-eyebrow" data-i18n="about.eyebrow">Sobre mí</span>
         <h2 class="sec-title" data-i18n="about.title">Ingeniería con visión de negocio</h2>
-        <p style="color:var(--muted);font-size:15px;margin-bottom:12px;" data-i18n="about.p1">Soy Emanuel Vahos Villa, Ingeniero de IA en Konecto y estudiante de Ingeniería en Ciencia de Datos en el ITM (Medellín, Colombia). Combino el rigor técnico en agentes de inteligencia artificial, datos y arquitectura de software con la experiencia real de fundar productos, hablar con clientes y llevar soluciones a producción.</p>
+        <p style="color:var(--muted);font-size:15px;margin-bottom:12px;" data-i18n="about.p1">Soy Emanuel Vahos Villa, Ingeniero de IA en Konecto y estudiante de Ingeniería en Ciencia de Datos en el ITM (Medellín, Colombia). Combino el rigor técnico en agentes de inteligencia artificial, datos y arquitectura de software con la experiencia real de cofundar productos, hablar con clientes y llevar soluciones a producción.</p>
         <p style="color:var(--muted);font-size:15px;" data-i18n="about.p2">Me enfoco en sistemas agénticos confiables, plataformas SaaS escalables y visualizaciones de datos que ayudan a tomar mejores decisiones. Hablo español, inglés y francés.</p>
       </div>
     </div>
@@ -178,7 +199,7 @@
 </main>
 
 <footer>
-  <span data-i18n="footer.text">Emanuel Vahos Villa · Medellín, Colombia · Ingeniero de IA &amp; Fundador</span>
+  <span data-i18n="footer.text">Emanuel Vahos Villa · Medellín, Colombia · Ingeniero de IA &amp; Cofundador</span>
 </footer>
 
 <!-- Project Detail Modal -->
@@ -192,6 +213,7 @@
       <form method="dialog"><button class="dlg-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="dlg-body">
+      <img id="dlg-img" class="dlg-preview" src="" alt="" />
       <p id="dlg-desc"></p>
       <div class="dlg-meta" id="dlg-details"></div>
       <div class="chips" id="dlg-stack" style="margin-bottom:18px;"></div>

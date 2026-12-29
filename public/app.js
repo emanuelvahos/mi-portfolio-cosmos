@@ -11,7 +11,25 @@
     }, { passive: true });
   }
 
-  // Translations dictionary (100% ES & EN)
+  // Mobile navigation toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    mobileNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+  }
+
+  // Complete ES / EN dictionary
   const i18n = {
     es: {
       'nav.home': 'Inicio',
@@ -23,13 +41,13 @@
       'nav.contact': 'Contacto',
       'nav.cv': 'CV ↓',
       'hero.pill': 'Ingeniero de IA en Konecto · Medellín, CO',
-      'hero.role': 'Ingeniero de IA · Fundador & CTO',
+      'hero.role': 'Ingeniero de IA · Cofundador & CTO',
       'hero.desc': 'Orquesto agentes de inteligencia artificial y construyo productos de datos y software SaaS de la idea a producción. Estudiante de Ingeniería en Ciencia de Datos (ITM).',
       'hero.ctaProjects': 'Explorar constelación ↓',
       'hero.ctaCv': 'Descargar CV (PDF)',
       'hero.tag1': 'Ingeniero de IA · Konecto',
       'hero.tag2': 'CTO · LearnWay (Vizta)',
-      'hero.tag3': 'Fundador · Tevari',
+      'hero.tag3': 'Cofundador · Tevari',
       'const.hint': 'Pasa el cursor sobre un planeta',
       'const.click': 'Clic → ir al proyecto',
       'konecto.badge': 'ROL ACTUAL',
@@ -44,31 +62,32 @@
       'stat.1': 'Podios en hackathones ITM (1er y 2do puesto)',
       'stat.2': 'Proyectos destacados de IA, SaaS y datos',
       'stat.3': 'Certificaciones (IBM, Google, AWS, Azure)',
-      'stat.4': 'Startup de IA fundada en Chile (Tevari)',
+      'stat.4': 'Startup de IA cofundada en Chile (Tevari)',
       'proj.eyebrow': 'Proyectos destacados',
       'proj.title': 'De la arquitectura a producción',
       'proj.sub': 'Ordenados por impacto y evolución. Haz clic en cualquier tarjeta para abrir su ficha técnica y enlace en vivo.',
       'proj.cta': 'Ver ficha técnica',
-      'proj.pending': 'Demo pública en preparación',
+      'proj.pending': 'Presentación interactiva en preparación',
       'tl.eyebrow': 'Trayectoria y reconocimientos',
       'tl.title': 'Experiencia y logros clave',
-      'tl.sub': 'Roles de ingeniería, empresas fundadas, hackathones y proyectos premiados.',
+      'tl.sub': 'Roles de ingeniería, empresas cofundadas, hackathones y proyectos premiados.',
       'stack.eyebrow': 'Stack tecnológico',
       'stack.title': 'Herramientas con las que construyo',
       'cert.eyebrow': 'Formación continua',
       'cert.title': 'Certificaciones y reconocimientos (40+)',
-      'cert.sub': 'Selección de credenciales clave en IA generativa, ciencia de datos y nube. Haz clic en las tarjetas con imagen para ampliar el certificado.',
+      'cert.sub': 'Selección de credenciales clave en IA generativa, ciencia de datos y nube. Haz clic en cualquier tarjeta para ampliar el certificado.',
+      'cert.more': 'Otras credenciales destacadas',
       'cert.view': 'Clic para ampliar ↗',
       'about.eyebrow': 'Sobre mí',
       'about.title': 'Ingeniería con visión de negocio',
-      'about.p1': 'Soy Emanuel Vahos Villa, Ingeniero de IA en Konecto y estudiante de Ingeniería en Ciencia de Datos en el ITM (Medellín, Colombia). Combino el rigor técnico en agentes de inteligencia artificial, datos y arquitectura de software con la experiencia real de fundar productos, hablar con clientes y llevar soluciones a producción.',
+      'about.p1': 'Soy Emanuel Vahos Villa, Ingeniero de IA en Konecto y estudiante de Ingeniería en Ciencia de Datos en el ITM (Medellín, Colombia). Combino el rigor técnico en agentes de inteligencia artificial, datos y arquitectura de software con la experiencia real de cofundar productos, hablar con clientes y llevar soluciones a producción.',
       'about.p2': 'Me enfoco en sistemas agénticos confiables, plataformas SaaS escalables y visualizaciones de datos que ayudan a tomar mejores decisiones. Hablo español, inglés y francés.',
       'contact.eyebrow': 'Contacto',
       'contact.title': 'Construyamos algo memorable',
       'contact.sub': '¿Tienes un proyecto de IA, un reto de producto o quieres conectar para 2027? Escríbeme directo o descarga mi hoja de vida actualizada.',
       'contact.copy': 'Copiar emanuelvahosv@gmail.com',
       'contact.copied': '✓ ¡Email copiado!',
-      'footer.text': 'Emanuel Vahos Villa · Medellín, Colombia · Ingeniero de IA & Fundador'
+      'footer.text': 'Emanuel Vahos Villa · Medellín, Colombia · Ingeniero de IA & Cofundador'
     },
     en: {
       'nav.home': 'Home',
@@ -80,13 +99,13 @@
       'nav.contact': 'Contact',
       'nav.cv': 'Resume ↓',
       'hero.pill': 'AI Engineer at Konecto · Medellín, CO',
-      'hero.role': 'AI Engineer · Founder & CTO',
+      'hero.role': 'AI Engineer · Co-Founder & CTO',
       'hero.desc': 'I orchestrate AI agents and build data products and SaaS software from idea to production. Data Science Engineering student (ITM).',
       'hero.ctaProjects': 'Explore constellation ↓',
       'hero.ctaCv': 'Download Resume (PDF)',
       'hero.tag1': 'AI Engineer · Konecto',
       'hero.tag2': 'CTO · LearnWay (Vizta)',
-      'hero.tag3': 'Founder · Tevari',
+      'hero.tag3': 'Co-Founder · Tevari',
       'const.hint': 'Hover over a planet',
       'const.click': 'Click → jump to project',
       'konecto.badge': 'CURRENT ROLE',
@@ -101,147 +120,154 @@
       'stat.1': 'ITM Hackathon Podiums (1st & 2nd place)',
       'stat.2': 'Featured AI, SaaS & data products',
       'stat.3': 'Certifications (IBM, Google, AWS, Azure)',
-      'stat.4': 'AI Startup founded in Chile (Tevari)',
+      'stat.4': 'AI Startup co-founded in Chile (Tevari)',
       'proj.eyebrow': 'Featured projects',
       'proj.title': 'From architecture to production',
       'proj.sub': 'Ordered by impact and momentum. Click any card to view technical details and live links.',
       'proj.cta': 'View details',
-      'proj.pending': 'Public demo coming soon',
+      'proj.pending': 'Interactive showcase coming soon',
       'tl.eyebrow': 'Journey & awards',
       'tl.title': 'Experience & key milestones',
-      'tl.sub': 'Engineering roles, founded ventures, hackathons, and recognized projects.',
+      'tl.sub': 'Engineering roles, co-founded ventures, hackathons, and recognized projects.',
       'stack.eyebrow': 'Tech stack',
       'stack.title': 'Tools I build with',
       'cert.eyebrow': 'Continuous learning',
       'cert.title': 'Certifications & awards (40+)',
-      'cert.sub': 'Selected credentials in Generative AI, Data Science, and Cloud. Click cards with previews to inspect the certificate.',
+      'cert.sub': 'Selected credentials in Generative AI, Data Science, and Cloud. Click any card to inspect the certificate.',
+      'cert.more': 'Additional verified credentials',
       'cert.view': 'Click to enlarge ↗',
       'about.eyebrow': 'About me',
       'about.title': 'Engineering with product vision',
-      'about.p1': 'I am Emanuel Vahos Villa, AI Engineer at Konecto and Data Science Engineering student at ITM (Medellín, Colombia). I combine technical rigor in AI agents, data, and software architecture with hands-on founder experience shipping products to real clients.',
+      'about.p1': 'I am Emanuel Vahos Villa, AI Engineer at Konecto and Data Science Engineering student at ITM (Medellín, Colombia). I combine technical rigor in AI agents, data, and software architecture with hands-on co-founder experience shipping products to real clients.',
       'about.p2': 'My focus is reliable agentic systems, scalable SaaS platforms, and data visualizations that drive better decisions. I speak Spanish, English, and French.',
       'contact.eyebrow': 'Contact',
       'contact.title': 'Let’s build something remarkable',
       'contact.sub': 'Have an AI project, product challenge, or want to connect for 2027? Reach out directly or download my updated resume.',
       'contact.copy': 'Copy emanuelvahosv@gmail.com',
       'contact.copied': '✓ Email copied!',
-      'footer.text': 'Emanuel Vahos Villa · Medellín, Colombia · AI Engineer & Founder'
+      'footer.text': 'Emanuel Vahos Villa · Medellín, Colombia · AI Engineer & Co-Founder'
     }
   };
 
-  // Projects in exact user-specified order
+  // Projects in exact user-specified order, with real optimized WebP screenshots/covers
   const projects = [
     {
-      id: 'proj-tevari', order: '01', name: 'Tevari', badgeCls: 'violet', color: '#a64dff',
+      id: 'proj-tevari', order: '01', badgeCls: 'violet', color: '#a64dff',
+      img: 'img/projects/tevari.webp',
       link: 'https://tevari.cl',
-      stack: ['IA Generativa', 'Asistentes IA', 'Next.js', 'SaaS'],
       es: {
-        badge: 'Fundador · Chile',
-        short: 'Startup en Chile (5 socios, accionista mayoritario) dedicada a asistentes de IA para el manejo y expansión de redes sociales de centros médicos.',
-        details: '<strong>Rol:</strong> Fundador y accionista mayoritario.<br><strong>Enfoque:</strong> Automatización y crecimiento digital para clínicas y centros de salud mediante asistentes de IA.',
+        name: 'Tevari', shortLabel: 'Tevari', badge: 'Cofundador · Chile',
+        short: 'Startup en Chile (equipo de 5 socios, accionista mayoritario) dedicada a asistentes de IA para el manejo y expansión de redes sociales de centros médicos.',
+        details: '<strong>Rol:</strong> Cofundador y accionista mayoritario.<br><strong>Enfoque:</strong> Automatización y crecimiento digital para clínicas y centros de salud mediante asistentes de IA.',
+        stack: ['IA Generativa', 'Asistentes IA', 'Next.js', 'SaaS'],
         linkLabel: 'Visitar tevari.cl ↗'
       },
       en: {
-        badge: 'Founder · Chile',
-        short: 'Startup in Chile (5 partners, majority shareholder) building AI assistants for social media management and growth for medical clinics.',
-        details: '<strong>Role:</strong> Founder & Majority Shareholder.<br><strong>Focus:</strong> AI-driven digital growth and automation for healthcare clinics.',
+        name: 'Tevari', shortLabel: 'Tevari', badge: 'Co-Founder · Chile',
+        short: 'Startup in Chile (5-partner team, majority shareholder) building AI assistants for social media management and growth for medical clinics.',
+        details: '<strong>Role:</strong> Co-Founder & Majority Shareholder.<br><strong>Focus:</strong> AI-driven digital growth and automation for healthcare clinics.',
+        stack: ['Generative AI', 'AI Assistants', 'Next.js', 'SaaS'],
         linkLabel: 'Visit tevari.cl ↗'
-      },
-      svg: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#090d1f"/></linearGradient></defs><rect width="360" height="170" fill="url(#g1)"/><circle cx="80" cy="85" r="38" fill="#a64dff" fill-opacity="0.22" stroke="#a64dff" stroke-width="1.5"/><text x="80" y="89" text-anchor="middle" fill="#e9d5ff" font-size="13" font-family="monospace">TEVARI IA</text><rect x="148" y="34" width="184" height="28" rx="8" fill="#1e293b" stroke="#a64dff" stroke-opacity="0.4"/><text x="160" y="52" fill="#cbd5e1" font-size="11" font-family="monospace">Centros Médicos · Chile</text><rect x="148" y="72" width="184" height="28" rx="8" fill="#1e293b" stroke="#2ee6c8" stroke-opacity="0.4"/><text x="160" y="90" fill="#2ee6c8" font-size="11" font-family="monospace">Asistente Redes Sociales</text><rect x="148" y="110" width="130" height="26" rx="8" fill="#a64dff" fill-opacity="0.28"/><text x="160" y="127" fill="#fff" font-size="11" font-family="monospace">tevari.cl</text></svg>`
+      }
     },
     {
-      id: 'proj-vizta', order: '02', name: 'Vizta (LearnWay)', badgeCls: '', color: '#2ee6c8',
+      id: 'proj-vizta', order: '02', badgeCls: '', color: '#2ee6c8',
+      img: 'img/projects/vizta.webp',
       link: 'https://vizta.learnway.co',
-      stack: ['Next.js', 'TypeScript', 'SaaS', 'Indicadores'],
       es: {
-        badge: 'En producción',
-        short: 'SaaS de medición de personal en campo en producción con un cliente real. Cofundador y CTO de LearnWay: desarrollo, arquitectura, ventas y clientes.',
-        details: '<strong>Rol:</strong> Cofundador y CTO en LearnWay.<br><strong>Alcance:</strong> Ingeniería full-stack, reportes operativos e indicadores en vivo.',
+        name: 'Vizta (LearnWay)', shortLabel: 'Vizta', badge: 'En producción',
+        short: 'SaaS de medición de personal en campo en producción con operación real. Cofundador y CTO de LearnWay: desarrollo, arquitectura, ventas y clientes.',
+        details: '<strong>Rol:</strong> Cofundador y CTO en LearnWay.<br><strong>Alcance:</strong> Ingeniería full-stack, reportes operativos e indicadores en tiempo real.',
+        stack: ['Next.js', 'TypeScript', 'SaaS', 'Indicadores'],
         linkLabel: 'Visitar vizta.learnway.co ↗'
       },
       en: {
-        badge: 'In Production',
-        short: 'Field-workforce measurement SaaS running in production with a live client. Co-Founder & CTO at LearnWay: engineering, architecture, sales, and clients.',
-        details: '<strong>Role:</strong> Co-Founder & CTO at LearnWay.<br><strong>Scope:</strong> Full-stack engineering, operational reporting, and live KPI dashboards.',
+        name: 'Vizta (LearnWay)', shortLabel: 'Vizta', badge: 'In Production',
+        short: 'Field-workforce measurement SaaS running in live production. Co-Founder & CTO at LearnWay: engineering, architecture, sales, and clients.',
+        details: '<strong>Role:</strong> Co-Founder & CTO at LearnWay.<br><strong>Scope:</strong> Full-stack engineering, operational reporting, and real-time KPI dashboards.',
+        stack: ['Next.js', 'TypeScript', 'SaaS', 'KPIs'],
         linkLabel: 'Visit vizta.learnway.co ↗'
-      },
-      svg: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="170" fill="#071521"/><rect x="18" y="20" width="324" height="130" rx="10" fill="#0c2033" stroke="#2ee6c8" stroke-opacity="0.35"/><rect x="34" y="38" width="90" height="44" rx="6" fill="#102a42"/><text x="44" y="57" fill="#2ee6c8" font-size="11" font-family="monospace">CAMPO</text><text x="44" y="73" fill="#94a3b8" font-size="10" font-family="monospace">Informes</text><rect x="136" y="38" width="90" height="44" rx="6" fill="#102a42"/><text x="146" y="57" fill="#38bdf8" font-size="11" font-family="monospace">KPI</text><text x="146" y="73" fill="#94a3b8" font-size="10" font-family="monospace">En vivo</text><rect x="238" y="38" width="88" height="44" rx="6" fill="#102a42"/><text x="248" y="57" fill="#a78bfa" font-size="11" font-family="monospace">SAAS</text><text x="248" y="73" fill="#94a3b8" font-size="10" font-family="monospace">Producción</text><polyline points="36,132 95,112 155,120 215,96 275,104 322,90" fill="none" stroke="#2ee6c8" stroke-width="2.5"/></svg>`
+      }
     },
     {
-      id: 'proj-kaloop', order: '03', name: 'Kaloop', badgeCls: 'gold', color: '#fbbf24',
+      id: 'proj-kaloop', order: '03', badgeCls: 'gold', color: '#fbbf24',
+      img: 'img/projects/kaloop.webp',
       link: '',
-      stack: ['React', 'TypeScript', 'Vite', 'Salud'],
       es: {
-        badge: '1er puesto Hackathon ITM',
+        name: 'Kaloop', shortLabel: 'Kaloop', badge: '1er puesto Hackathon ITM',
         short: 'Plataforma de salud que nació como despensa inteligente de alimentos (línea de tiempo de vencimientos y recetas) y evoluciona para integrarse con Tevari.',
         details: '<strong>Logro:</strong> Ganador del 1er puesto en el Hackathon ITM.<br><strong>Evolución:</strong> De gestión inteligente de despensa a ecosistema de salud conectado con Tevari.',
+        stack: ['React', 'TypeScript', 'Vite', 'Salud'],
         linkLabel: ''
       },
       en: {
-        badge: '1st Place ITM Hackathon',
+        name: 'Kaloop', shortLabel: 'Kaloop', badge: '1st Place ITM Hackathon',
         short: 'Health platform born as a smart pantry app (expiration timeline and recipe suggestions), now evolving to integrate with Tevari.',
         details: '<strong>Award:</strong> 1st Place Winner — ITM Hackathon.<br><strong>Roadmap:</strong> Expanding from smart pantry management into healthcare integrated with Tevari.',
+        stack: ['React', 'TypeScript', 'Vite', 'Healthcare'],
         linkLabel: ''
-      },
-      svg: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="170" fill="#17120a"/><rect x="24" y="26" width="312" height="32" rx="8" fill="#291e0f" stroke="#fbbf24" stroke-opacity="0.6"/><text x="38" y="46" fill="#fbbf24" font-size="11" font-family="monospace">1ER PUESTO · HACKATHON ITM</text><rect x="24" y="68" width="245" height="28" rx="8" fill="#1f2937" stroke="#2ee6c8" stroke-opacity="0.4"/><text x="38" y="86" fill="#e2e8f0" font-size="11" font-family="monospace">Línea de tiempo + Recetas</text><rect x="24" y="106" width="190" height="28" rx="8" fill="#1f2937"/><text x="38" y="124" fill="#94a3b8" font-size="11" font-family="monospace">Evolución → Salud + Tevari</text></svg>`
+      }
     },
     {
-      id: 'proj-respira', order: '04', name: 'Respira Medellín', badgeCls: '', color: '#34d399',
-      link: 'https://ecodata-lab-frontend.vercel.app',
-      stack: ['Next.js', 'FastAPI', 'Python', 'Mapa 3D', 'AHP'],
+      id: 'proj-respira', order: '04', badgeCls: '', color: '#34d399',
+      img: 'img/projects/respira.webp',
+      link: 'https://respira-medellin.vercel.app',
       es: {
-        badge: 'Datos + Mapa 3D',
+        name: 'Respira Medellín', shortLabel: 'Respira', badge: 'Datos + Mapa 3D',
         short: 'Plataforma de arborización urbana para mitigar PM2.5 en Medellín: landing con scroll-telling, mapa 3D interactivo y dashboard con comparador AHP.',
         details: '<strong>Arquitectura:</strong> Monorepo con frontend Next.js + mapa 3D y backend FastAPI sirviendo datasets GeoJSON del pipeline de ciencia de datos.',
+        stack: ['Next.js', 'FastAPI', 'Python', 'Mapa 3D', 'AHP'],
         linkLabel: 'Abrir Respira Medellín ↗'
       },
       en: {
-        badge: 'Data + 3D Map',
+        name: 'Respira Medellín', shortLabel: 'Respira', badge: 'Data + 3D Map',
         short: 'Urban reforestation platform for PM2.5 mitigation in Medellín: scroll-telling landing, interactive 3D map, and AHP analytics dashboard.',
         details: '<strong>Architecture:</strong> Monorepo pairing a Next.js + 3D map frontend with a FastAPI GeoJSON data pipeline backend.',
+        stack: ['Next.js', 'FastAPI', 'Python', '3D Map', 'AHP'],
         linkLabel: 'Open Respira Medellín ↗'
-      },
-      svg: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="170" fill="#061a17"/><path d="M20 130 Q90 80 170 110 T340 70 L340 170 L20 170 Z" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-width="1.5"/><circle cx="115" cy="98" r="18" fill="#34d399" fill-opacity="0.25" stroke="#34d399"/><circle cx="225" cy="90" r="24" fill="#2ee6c8" fill-opacity="0.2" stroke="#2ee6c8"/><text x="24" y="34" fill="#6ee7b7" font-size="12" font-family="monospace">PM2.5 · MAPA 3D MEDELLÍN</text><text x="24" y="52" fill="#94a3b8" font-size="11" font-family="monospace">Scroll-telling + Comparador AHP</text></svg>`
+      }
     },
     {
-      id: 'proj-postop', order: '05', name: 'Agente Postoperatorio', badgeCls: 'violet', color: '#f472b6',
+      id: 'proj-postop', order: '05', badgeCls: 'violet', color: '#f472b6',
+      img: 'img/projects/postop.webp',
       link: 'https://postoperatorio.learnway.co/llamada',
-      stack: ['ElevenLabs', 'FastAPI', 'ChromaDB', 'RAG', 'NVIDIA NIM'],
       es: {
-        badge: 'Tech Sphere Challenge 2026',
+        name: 'Agente Postoperatorio', shortLabel: 'Post-Op', badge: 'Tech Sphere Challenge 2026',
         short: 'Agente conversacional de voz en español que llama a pacientes post-cirugía, consulta una base clínica con RAG y clasifica cada llamada en verde, amarillo o rojo.',
         details: '<strong>Flujo:</strong> ElevenLabs Conversational AI → FastAPI + ChromaDB (RAG) + NVIDIA NIM → consola médica con semáforo de prioridad.',
+        stack: ['ElevenLabs', 'FastAPI', 'ChromaDB', 'RAG', 'NVIDIA NIM'],
         linkLabel: 'Probar agente de voz ↗'
       },
       en: {
-        badge: 'Tech Sphere Challenge 2026',
+        name: 'Post-Op Voice Agent', shortLabel: 'Post-Op', badge: 'Tech Sphere Challenge 2026',
         short: 'Spanish conversational voice AI agent that calls post-surgery patients, queries clinical RAG knowledge, and triages calls into green, yellow, or red.',
         details: '<strong>Pipeline:</strong> ElevenLabs Conversational AI → FastAPI + ChromaDB (RAG) + NVIDIA NIM → clinical triage console.',
+        stack: ['ElevenLabs', 'FastAPI', 'ChromaDB', 'RAG', 'NVIDIA NIM'],
         linkLabel: 'Try voice agent ↗'
-      },
-      svg: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="170" fill="#160a1c"/><g stroke="#f472b6" stroke-width="3" stroke-linecap="round"><line x1="50" y1="85" x2="50" y2="85"/><line x1="64" y1="65" x2="64" y2="105"/><line x1="78" y1="48" x2="78" y2="122"/><line x1="92" y1="60" x2="92" y2="110"/><line x1="106" y1="74" x2="106" y2="96"/></g><circle cx="210" cy="60" r="11" fill="#22c55e"/><circle cx="244" cy="60" r="11" fill="#eab308"/><circle cx="278" cy="60" r="11" fill="#ef4444"/><text x="165" y="102" fill="#f9a8d4" font-size="11" font-family="monospace">VOZ + RAG CLÍNICO</text><text x="165" y="120" fill="#94a3b8" font-size="10" font-family="monospace">Triaje automático</text></svg>`
+      }
     },
     {
-      id: 'proj-sova', order: '06', name: 'SOVA', badgeCls: '', color: '#38bdf8',
-      link: 'https://sova.vercel.app',
-      stack: ['FastAPI', 'LangGraph', 'Astro', 'PostgreSQL', 'Docker'],
+      id: 'proj-sova', order: '06', badgeCls: '', color: '#38bdf8',
+      img: 'img/projects/sova.webp',
+      link: '',
       es: {
-        badge: 'IA Agéntica · LangGraph',
+        name: 'SOVA', shortLabel: 'SOVA', badge: 'IA Agéntica · LangGraph',
         short: 'Sistema de Orientación Vocacional Evolutivo: SaaS multi-tenant con avatares de IA para estudiantes de bachillerato basado en el modelo psicométrico RIASEC + Ikigai.',
         details: '<strong>Arquitectura:</strong> FastAPI + LangGraph (checkpointer en PostgreSQL 16) + Astro + Docker Compose con streaming SSE.',
-        linkLabel: 'Ver plataforma SOVA ↗'
+        stack: ['FastAPI', 'LangGraph', 'Astro', 'PostgreSQL', 'Docker'],
+        linkLabel: ''
       },
       en: {
-        badge: 'Agentic AI · LangGraph',
+        name: 'SOVA', shortLabel: 'SOVA', badge: 'Agentic AI · LangGraph',
         short: 'Evolutionary Career Guidance System: multi-tenant SaaS with AI avatars for high-school students built on the RIASEC + Ikigai psychometric model.',
         details: '<strong>Architecture:</strong> FastAPI + LangGraph (PostgreSQL 16 checkpointer) + Astro + Docker Compose with SSE streaming.',
-        linkLabel: 'View SOVA platform ↗'
-      },
-      svg: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="170" fill="#071226"/><polygon points="110,32 162,62 162,118 110,148 58,118 58,62" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1.6"/><text x="110" y="94" text-anchor="middle" fill="#bae6fd" font-size="11" font-family="monospace">RIASEC</text><text x="192" y="68" fill="#38bdf8" font-size="12" font-family="monospace">SOVA · LangGraph</text><text x="192" y="88" fill="#94a3b8" font-size="11" font-family="monospace">Avatares IA + Ikigai</text><text x="192" y="108" fill="#94a3b8" font-size="11" font-family="monospace">SaaS Multi-tenant</text></svg>`
+        stack: ['FastAPI', 'LangGraph', 'Astro', 'PostgreSQL', 'Docker'],
+        linkLabel: ''
+      }
     }
   ];
 
-  // Timeline (AWS CloudQuest standalone, NO AMZA, Auditra linked)
+  // Timeline (Tevari = Cofundador, AWS CloudQuest standalone, NO AMZA, Auditra & Atlas linked)
   const timelineData = [
     {
       es: { role: 'Ingeniero de IA — Konecto', tag: 'Nov 2026 – Actual', desc: 'Orquestación de agentes de IA en producción, arquitecturas híbridas (enrutamiento determinista + LLMs) e integración de flujos confiables.' },
@@ -253,8 +279,8 @@
       link: 'https://vizta.learnway.co', linkEs: 'vizta.learnway.co ↗', linkEn: 'vizta.learnway.co ↗'
     },
     {
-      es: { role: 'Fundador y accionista mayoritario — Tevari', tag: 'Startup · Chile', desc: 'Equipo de 5 socios construyendo asistentes de IA para el manejo y expansión de redes sociales de centros médicos.' },
-      en: { role: 'Founder & Majority Shareholder — Tevari', tag: 'Startup · Chile', desc: '5-partner startup building AI assistants for social media management and growth for medical clinics.' },
+      es: { role: 'Cofundador y accionista mayoritario — Tevari', tag: 'Startup · Chile', desc: 'Equipo de 5 socios construyendo asistentes de IA para el manejo y expansión de redes sociales de centros médicos.' },
+      en: { role: 'Co-Founder & Majority Shareholder — Tevari', tag: 'Startup · Chile', desc: '5-partner team building AI assistants for social media management and growth for medical clinics.' },
       link: 'https://tevari.cl', linkEs: 'tevari.cl ↗', linkEn: 'tevari.cl ↗'
     },
     {
@@ -281,14 +307,14 @@
     }
   ];
 
-  // Certifications (using real images from public/img/ + key top certs)
+  // Certifications: 100% matched real certificate/award images
   const certsData = [
-    { org: 'GOOGLE', nameEs: 'Google Data Analytics & Advanced Data Analytics', nameEn: 'Google Data Analytics & Advanced Data Analytics', img: 'img/Certificado analisis de datos de google.png' },
+    { org: 'GOOGLE', nameEs: 'Certificado de Análisis de Datos de Google', nameEn: 'Google Data Analytics Certificate', img: 'img/Certificado analisis de datos de google.png' },
     { org: 'IBM', nameEs: 'Especialización en IA Generativa para Científicos de Datos', nameEn: 'Generative AI for Data Scientists Specialization', img: 'img/Especialización en IA generativa para científicos de datos.png' },
     { org: 'IBM', nameEs: 'Especialización en IA Generativa para Desarrolladores de Software', nameEn: 'Generative AI for Software Developers Specialization', img: 'img/Especialización en IA generativa para desarrolladores de software.png' },
     { org: 'IBM', nameEs: 'Especialización en IA Generativa para Gerentes de Proyectos', nameEn: 'Generative AI for Project Managers Specialization', img: 'img/Especialización en IA generativa para gerentes de proyectos.png' },
-    { org: 'IBM', nameEs: 'Fundamentos de la IA Generativa & IBM AI Developer', nameEn: 'Generative AI Foundations & IBM AI Developer', img: 'img/Fundamentos de la IA generativa.png' },
-    { org: 'AWS · MICROSOFT', nameEs: 'AWS Cloud Practitioner (Cloud Quest) · Azure Fundamentals', nameEn: 'AWS Cloud Practitioner (Cloud Quest) · Azure Fundamentals', img: 'img/hackatoningelean.png' }
+    { org: 'IBM', nameEs: 'Fundamentos de la IA Generativa', nameEn: 'Generative AI Foundations', img: 'img/Fundamentos de la IA generativa.png' },
+    { org: 'HACKATHON · 1ER PUESTO', nameEs: 'Primer Puesto Hackathon Ingelean / Talento Tech', nameEn: '1st Place — Ingelean / Talento Tech Hackathon', img: 'img/hackatoningelean.png' }
   ];
 
   // Hero letter-by-letter animation
@@ -353,10 +379,12 @@
   function openProject(p) {
     const loc = p[lang];
     document.getElementById('dlg-badge').textContent = `${p.order} · ${loc.badge}`;
-    document.getElementById('dlg-title').textContent = p.name;
+    document.getElementById('dlg-title').textContent = loc.name;
+    const im = document.getElementById('dlg-img');
+    im.src = p.img; im.alt = loc.name;
     document.getElementById('dlg-desc').textContent = loc.short;
     document.getElementById('dlg-details').innerHTML = loc.details;
-    document.getElementById('dlg-stack').innerHTML = p.stack.map(s => `<span class="chip">${s}</span>`).join('');
+    document.getElementById('dlg-stack').innerHTML = loc.stack.map(s => `<span class="chip">${s}</span>`).join('');
     document.getElementById('dlg-links').innerHTML = p.link
       ? `<a class="btn btn-primary" href="${p.link}" target="_blank" rel="noopener">${loc.linkLabel}</a>`
       : `<span style="font-family:var(--mono);font-size:12px;color:var(--muted);">${i18n[lang]['proj.pending']}</span>`;
@@ -373,17 +401,17 @@
       card.id = p.id;
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `${p.name}`);
+      card.setAttribute('aria-label', loc.name);
       card.innerHTML = `
         <div class="proj-visual">
-          ${p.svg}
+          <img src="${p.img}" alt="${loc.name}" loading="lazy" />
           <span class="proj-order">${p.order}</span>
           <span class="proj-badge ${p.badgeCls}">${loc.badge}</span>
         </div>
         <div class="proj-body">
-          <h3 class="proj-title">${p.name}</h3>
+          <h3 class="proj-title">${loc.name}</h3>
           <p class="proj-desc">${loc.short}</p>
-          <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+          <div class="chips">${loc.stack.map(s => `<span class="chip">${s}</span>`).join('')}</div>
           <div class="proj-foot"><span>${i18n[lang]['proj.cta']}</span><span>→</span></div>
         </div>`;
       card.addEventListener('click', () => openProject(p));
@@ -394,8 +422,8 @@
           const x = e.clientX - r.left, y = e.clientY - r.top;
           card.style.setProperty('--mx', `${x}px`);
           card.style.setProperty('--my', `${y}px`);
-          const rx = ((y / r.height) - 0.5) * -7;
-          const ry = ((x / r.width) - 0.5) * 7;
+          const rx = ((y / r.height) - 0.5) * -6;
+          const ry = ((x / r.width) - 0.5) * 6;
           card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
         });
         card.addEventListener('pointerleave', () => { card.style.transform = ''; });
@@ -471,7 +499,7 @@
     hovered = -1;
     nodes.forEach((n, i) => { if (Math.hypot(px - n.x, py - n.y) <= n.r + 14) hovered = i; });
     statusEl.textContent = hovered >= 0
-      ? `${nodes[hovered].order} · ${nodes[hovered].name} (${nodes[hovered][lang].badge})`
+      ? `${nodes[hovered].order} · ${nodes[hovered][lang].name} (${nodes[hovered][lang].badge})`
       : i18n[lang]['const.hint'];
   });
   cCanvas.addEventListener('pointerleave', () => { hovered = -1; statusEl.textContent = i18n[lang]['const.hint']; });
@@ -499,8 +527,8 @@
 
       nodes.forEach((n) => {
         if (!reduced && hovered === -1) n.angle += n.speed;
-        n.x = cx + Math.cos(n.angle) * base * n.orbitR * 1.18;
-        n.y = cy + Math.sin(n.angle) * base * n.orbitR * 0.92;
+        n.x = cx + Math.cos(n.angle) * base * n.orbitR * 1.15;
+        n.y = cy + Math.sin(n.angle) * base * n.orbitR * 0.90;
       });
 
       edges.forEach(([a, b]) => {
@@ -535,7 +563,7 @@
         cctx.font = '600 12px system-ui, sans-serif';
         cctx.fillStyle = isH ? '#ffffff' : '#cbd5e1';
         cctx.textAlign = 'center';
-        cctx.fillText(n.name.split(' ')[0], n.x, n.y + rad + 16);
+        cctx.fillText(n[lang].shortLabel, n.x, n.y + rad + 16);
       });
     }
     if (!reduced) requestAnimationFrame(drawConstellation);
@@ -612,8 +640,8 @@
     localStorage.setItem('ev_lang', lang);
     document.documentElement.lang = lang;
     document.title = lang === 'es'
-      ? 'Emanuel Vahos — Ingeniero de IA & Fundador'
-      : 'Emanuel Vahos — AI Engineer & Founder';
+      ? 'Emanuel Vahos — Ingeniero de IA & Cofundador'
+      : 'Emanuel Vahos — AI Engineer & Co-Founder';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.dataset.i18n;
       if (i18n[lang][k]) el.textContent = i18n[lang][k];
