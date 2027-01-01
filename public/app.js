@@ -316,7 +316,7 @@
     { org: 'IBM', nameEs: 'Especialización en IA Generativa para Desarrolladores de Software', nameEn: 'Generative AI for Software Developers Specialization', img: 'img/Especialización en IA generativa para desarrolladores de software.png' },
     { org: 'IBM', nameEs: 'Especialización en IA Generativa para Gerentes de Proyectos', nameEn: 'Generative AI for Project Managers Specialization', img: 'img/Especialización en IA generativa para gerentes de proyectos.png' },
     { org: 'IBM', nameEs: 'Fundamentos de la IA Generativa', nameEn: 'Generative AI Foundations', img: 'img/Fundamentos de la IA generativa.png' },
-    { org: 'HACKATHON · 1ER PUESTO', nameEs: 'Primer Puesto Hackathon Ingelean / Talento Tech', nameEn: '1st Place — Ingelean / Talento Tech Hackathon', img: 'img/hackatoningelean.png' }
+    { org: 'HACKATHON · 1ER PUESTO', nameEs: 'Primer Puesto — Hackathon Talento Tech', nameEn: '1st Place — Talento Tech Hackathon', img: 'img/Hackaton.jpg' }
   ];
 
   // Hero letter-by-letter animation
@@ -651,6 +651,12 @@
     const cvHref = lang === 'es' ? 'cv/CV_Emanuel_Vahos_ES.pdf' : 'cv/CV_Emanuel_Vahos_EN.pdf';
     document.getElementById('nav-cv-link').href = cvHref;
     document.getElementById('hero-cv-link').href = cvHref;
+    const waLink = document.getElementById('wa-link');
+    if (waLink) {
+      waLink.href = lang === 'es'
+        ? 'https://wa.me/573057356068?text=Hola%20Emanuel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conectar%20contigo.'
+        : 'https://wa.me/573057356068?text=Hi%20Emanuel%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.';
+    }
     document.querySelectorAll('.lang-btn').forEach((b) => {
       const active = b.dataset.lang === lang;
       b.classList.toggle('active', active);
